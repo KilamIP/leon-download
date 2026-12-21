@@ -1,101 +1,200 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lionmate – dein KI-Begleiter für Windows PC und Laptop</title>
-<meta name="description" content="Lionmate ist dein KI-Begleiter für Windows PC und Laptop: per Sprache steuern, Bildschirm ansehen, Dateien fragen. Plus 10 € im Monat, 7 Tage kostenlos testen.">
-<meta name="theme-color" content="#030304">
-<link rel="stylesheet" href="assets/style.css?v=12"></head>
-<body>
-<header class="top" id="top"><div class="wrap bar">
-  <a class="logo" href="#top" aria-label="Lionmate"><svg class="mark" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7z" fill="none" stroke="#fff" stroke-width="2"/><path d="M8 8v8h8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>LION<b>MATE</b></span></a>
-  <nav class="nav" aria-label="Hauptmenü"><a href="#modi" data-i18n="nModi">Modi</a><a href="#insel" data-i18n="nInsel">Insel</a><a href="#preise" data-i18n="nPreis">Preise</a></nav>
-  <div class="tools">
-    <div class="seg" role="group" aria-label="Modus"><button data-audience="privat" data-i18n="aPriv">Privat</button><button data-audience="firma" data-i18n="aFirm">Firma</button></div>
-    <div class="seg lang" role="group" aria-label="Sprache"><button data-lang="de">DE</button><button data-lang="en">EN</button></div>
-    <a class="btn btn-sm" href="https://github.com/KilamIP/leon-download/releases/download/v4.30.0/Lionmate-Setup-4.30.0.exe" download data-i18n="pill">Download</a>
-  </div></div></header>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lionmate – dein KI-Begleiter für Windows und Mac</title>
+<meta name="description" content="Lionmate (Leon) steuert deinen PC per Sprache und Chat: Apps schließen, Downloads sortieren, live suchen, erinnern.">
+<meta name="theme-color" content="#0b0c10">
+<style>
+:root{--bg:#0b0c10;--bg2:#111319;--line:#23262f;--tx:#eceef3;--mu:#9aa0ad;--ac:#f5a524;--ac2:#ffcf70;--ok:#3ecf8e}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:radial-gradient(1200px 600px at 50% -10%,#1d1a12 0%,transparent 60%),var(--bg);color:var(--tx);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(11,12,16,.72);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:60px}.logo{display:flex;gap:9px;align-items:center;font-weight:800;letter-spacing:.06em}.logo b{color:var(--ac)}
+nav a{color:var(--mu);margin-left:22px;font-size:14px}nav a:hover{color:var(--tx)}@media(max-width:640px){nav{display:none}}
+.btn{display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;padding:13px 20px;border-radius:14px;font-weight:650;background:linear-gradient(180deg,var(--ac2),var(--ac));color:#1a1204;box-shadow:0 8px 30px -10px rgba(245,165,36,.6);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px -12px rgba(245,165,36,.75)}.btn small{font-weight:500;opacity:.75;font-size:12px}
+.btn.ghost{background:#1a1d25;color:var(--tx);border:1px solid #2e323d;box-shadow:none}.btn.ghost:hover{border-color:#4a4f5c}
+.btn .r{display:flex;align-items:center;gap:9px}.btn svg{width:18px;height:18px;fill:currentColor}
+.hero{padding:56px 0 40px;text-align:center}
+.hero h1{font-size:clamp(34px,6vw,62px);line-height:1.05;letter-spacing:-.03em;font-weight:800}.hero h1 span{background:linear-gradient(90deg,var(--ac2),var(--ac));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{color:var(--mu);max-width:600px;margin:16px auto 0;font-size:18px}
+.dl{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+/* laptop */
+.stage{perspective:2200px;margin:44px auto 0;max-width:900px;width:100%;padding:0 4px}
+.lap{position:relative;transform-style:preserve-3d;transition:transform .5s ease-out;transform:rotateX(8deg)}
+.lid{position:relative;width:86%;margin:0 auto;aspect-ratio:16/10.2;transform-origin:50% 100%;transform-style:preserve-3d;transform:rotateX(-88deg);transition:transform 1.6s cubic-bezier(.22,1.25,.36,1)}
+.lap.open .lid{transform:rotateX(0deg)}
+.lid-front,.lid-back{position:absolute;inset:0;border-radius:16px 16px 4px 4px;backface-visibility:hidden}
+.lid-back{transform:rotateY(180deg);background:linear-gradient(160deg,#3a3d45,#1f2127 60%,#2b2e35);border:1px solid #4a4d56;display:grid;place-items:center}
+.lid-back:after{content:"";width:44px;height:44px;border-radius:12px;border:2px solid rgba(255,255,255,.25)}
+.lid-front{background:#0a0a0c;border:1px solid #3b3e46;padding:2.2%;box-shadow:0 0 0 2px #24262c inset}
+.cam{position:absolute;top:.9%;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#1c2330}
+.screen{position:relative;width:100%;height:100%;border-radius:6px;overflow:hidden;background:#0d1117;opacity:0;filter:brightness(.2);transition:opacity .8s .9s,filter 1.2s .9s}
+.lap.open .screen{opacity:1;filter:none}
+.lap.open .lid-front{box-shadow:0 0 0 2px #24262c inset,0 0 80px -10px rgba(245,165,36,.25)}
+.base{position:relative;height:20px;margin:0 auto;width:100%;background:linear-gradient(180deg,#5a5e68,#2a2c32 45%,#17181c);border-radius:2px 2px 18px 18px;box-shadow:0 30px 60px -20px #000,0 50px 90px -40px rgba(245,165,36,.25)}
+.base:before{content:"";position:absolute;top:0;left:50%;width:16%;height:7px;margin-left:-8%;background:#1b1c21;border-radius:0 0 10px 10px}
+.deck{width:86%;margin:-2px auto 0;height:0}
+.hinge{position:absolute;left:7%;right:7%;bottom:14px;height:26px;cursor:pointer;z-index:5}
+.lapctl{margin-top:22px;display:flex;justify-content:center;gap:10px}
+.pill{font-size:13px;color:var(--mu);border:1px solid var(--line);background:#12141a;border-radius:99px;padding:7px 14px;cursor:pointer}.pill:hover{color:var(--tx)}
+/* desktop inside */
+.desk{position:absolute;inset:0;background:radial-gradient(80% 90% at 20% 10%,#2a2314,transparent 60%),radial-gradient(70% 80% at 90% 90%,#14223a,transparent 60%),#0e1118;font-size:clamp(7px,1.25vw,12px)}
+.task{position:absolute;bottom:0;left:0;right:0;height:9%;background:rgba(14,16,22,.85);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;gap:2.2%;border-top:1px solid #262a33}
+.task i{width:3.4%;aspect-ratio:1;border-radius:22%;background:#2a2f3a;display:block;transition:opacity .4s,transform .4s}.task i.d{background:#5865f2}.task i.f{background:#e0a33a}.task i.b{background:#3b82f6}.task i.l{background:linear-gradient(135deg,var(--ac2),var(--ac))}.task i.gone{opacity:0;transform:scale(.2);width:0;margin:0 -1.1%}
+.w{position:absolute;background:#171a22;border:1px solid #2c303a;border-radius:7px;overflow:hidden;box-shadow:0 12px 30px -10px #000;transition:transform .55s cubic-bezier(.5,0,.75,0),opacity .55s}
+.w .t{height:1.9em;display:flex;align-items:center;gap:.4em;padding:0 .6em;background:#1f232d;color:#c9ced8;font-weight:600}.w .t i{width:.6em;height:.6em;border-radius:50%;background:#3a3f4b}.w .t i:first-child{background:#ff5f57}
+.w.closing{transform:scale(.4) translateY(60%);opacity:0}
+#wDis{left:3%;top:5%;width:38%;height:46%}#wDis .t{background:#5865f2;color:#fff}
+#wDis .bd{display:flex;height:calc(100% - 1.9em)}#wDis .ch{width:28%;background:#14161c;padding:.5em}#wDis .ch div{height:.6em;border-radius:3px;background:#2a2e38;margin:.45em 0}#wDis .ms{flex:1;padding:.6em}#wDis .ms div{height:.55em;border-radius:3px;background:#2b3040;margin:.6em 0}
+#wDl{left:3%;top:55%;width:38%;height:34%}
+.files{position:relative;height:calc(100% - 1.9em);padding:.4em}
+.fi{position:absolute;padding:.15em .45em;border-radius:4px;font-size:.85em;white-space:nowrap;transition:all .9s cubic-bezier(.65,0,.35,1);background:#232836}
+.fi.img{color:#7dd3fc}.fi.pdf{color:#fca5a5}.fi.mus{color:#c4b5fd}
+.fold{position:absolute;bottom:.4em;width:30%;height:42%;border-radius:5px;border:1px dashed #3a4050;display:flex;align-items:flex-start;justify-content:center;font-size:.8em;color:var(--mu);padding-top:.2em;opacity:0;transition:opacity .5s}.fold.on{opacity:1;border-style:solid;background:#1c2029}
+#wBr{left:22%;top:12%;width:30%;height:40%;z-index:0;opacity:.85}
+#wBr .bar{margin:.5em;height:1.3em;border-radius:99px;background:#252a35}#wBr .pg div{height:.6em;margin:.6em;border-radius:3px;background:#232733}
+/* leon chat */
+#wLeon{right:3%;top:4%;width:47%;height:84%;z-index:3;display:flex;flex-direction:column;background:#12141b}
+#wLeon .t{background:#181b24}
+.chat{flex:1;overflow-y:auto;padding:.7em;display:flex;flex-direction:column;gap:.5em;scrollbar-width:none}.chat::-webkit-scrollbar{display:none}
+.m{max-width:86%;padding:.45em .7em;border-radius:.9em;animation:pop .35s cubic-bezier(.2,1.4,.4,1);line-height:1.35}
+.m.u{align-self:flex-end;background:linear-gradient(180deg,var(--ac2),var(--ac));color:#1a1204;border-bottom-right-radius:.25em}
+.m.a{align-self:flex-start;background:#20242f;border-bottom-left-radius:.25em}
+.m.s{align-self:flex-start;color:var(--mu);font-style:italic;background:none;padding:0 .2em}
+.dots i{display:inline-block;width:.35em;height:.35em;margin:0 .1em;border-radius:50%;background:var(--mu);animation:bl 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+.wx{background:linear-gradient(135deg,#1e3a5f,#152238);border:1px solid #2b4a75;border-radius:.8em;padding:.6em .8em;min-width:60%}.wx b{font-size:1.9em;display:block;line-height:1.1}.wx small{color:#a9c2e6}
+.inp{display:flex;gap:.4em;padding:.5em;border-top:1px solid #23272f}
+.inp input{flex:1;min-width:0;background:#1b1e27;border:1px solid #2c303a;color:var(--tx);border-radius:99px;padding:.45em .8em;font:inherit;outline:none}.inp input:focus{border-color:var(--ac)}
+.inp button{border:0;border-radius:99px;background:#252a35;color:var(--tx);width:2.3em;font:inherit;cursor:pointer;display:grid;place-items:center}.inp button.send{background:var(--ac);color:#1a1204}
+.inp button svg{width:1.1em;height:1.1em;fill:currentColor}
+/* island */
+.isl{position:absolute;top:2.5%;left:50%;transform:translateX(-50%);z-index:10;background:#000;border-radius:2em;height:2.4em;width:22%;display:flex;align-items:center;justify-content:center;gap:.5em;color:#fff;cursor:pointer;transition:all .55s cubic-bezier(.3,1.4,.5,1);overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.isl .lb{display:flex;align-items:center;gap:.45em;white-space:nowrap}.isl .dot{width:.55em;height:.55em;border-radius:50%;background:var(--ac);box-shadow:0 0 8px var(--ac)}
+.isl.big{width:46%;height:7.4em;border-radius:1.4em;flex-direction:column}
+.isl .qa{display:none;gap:.5em}.isl.big .qa{display:flex}
+.isl .qa span{background:#1d1f26;border-radius:.8em;padding:.4em .7em;font-size:.9em;transition:background .2s}.isl .qa span:hover{background:#2c2f38}
+.wave{display:none;gap:.18em;align-items:center;height:1.2em}.wave i{width:.2em;background:var(--ac);border-radius:2px;animation:wv .9s ease-in-out infinite}.wave i:nth-child(2){animation-delay:.1s}.wave i:nth-child(3){animation-delay:.2s}.wave i:nth-child(4){animation-delay:.3s}.wave i:nth-child(5){animation-delay:.4s}
+.isl.listen{width:34%}.isl.listen .wave{display:flex}
+.toast{position:absolute;right:2%;bottom:11%;z-index:12;width:40%;background:rgba(30,33,42,.95);border:1px solid #343947;border-radius:.7em;padding:.6em .8em;transform:translateX(120%);transition:transform .6s cubic-bezier(.2,1.3,.4,1);box-shadow:0 10px 30px #000}.toast.on{transform:none}.toast b{display:block}.toast small{color:var(--mu)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.chip{border:1px solid #31353f;background:#14161c;color:var(--tx);border-radius:99px;padding:9px 15px;font-size:14px;cursor:pointer;transition:all .2s;font-family:inherit}.chip:hover{border-color:var(--ac);color:var(--ac2);transform:translateY(-1px)}
+.chip:disabled{opacity:.5;cursor:wait}
+@keyframes pop{from{transform:scale(.85) translateY(6px);opacity:0}}
+@keyframes bl{50%{opacity:.25}}
+@keyframes wv{0%,100%{height:20%}50%{height:100%}}
+@media(max-width:640px){#wDis,#wDl,#wBr{width:44%}#wLeon{width:52%;right:2%}.desk{font-size:6.5px}.isl.big{width:70%}.toast{width:55%}}
+/* sections */
+.sec{padding:90px 0}.eyebrow{color:var(--ac);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.sec h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.02em;line-height:1.1;margin:8px 0 12px}.lead{color:var(--mu);max-width:620px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:36px}
+.card{background:linear-gradient(180deg,#14161d,#101218);border:1px solid var(--line);border-radius:18px;padding:22px;transition:transform .3s,border-color .3s}.card:hover{transform:translateY(-4px);border-color:#3a3420}
+.card .ic{width:40px;height:40px;border-radius:12px;background:#221d10;color:var(--ac);display:grid;place-items:center;font-size:20px;margin-bottom:14px}
+.card h3{font-size:17px;margin-bottom:6px}.card p{color:var(--mu);font-size:14.5px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:36px;align-items:stretch}
+.plan{border:1px solid var(--line);border-radius:18px;padding:24px;background:#101218;position:relative}.plan.main{border-color:var(--ac);background:linear-gradient(180deg,#1b1710,#101218)}
+.plan .pr{font-size:34px;font-weight:800;margin:6px 0}.plan .pr span{font-size:14px;color:var(--mu);font-weight:500}.plan .tg{font-size:12px;color:var(--mu);border:1px solid var(--line);border-radius:99px;padding:3px 10px}
+.dlbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:36px}
+.os{border:1px solid var(--line);border-radius:20px;padding:26px;background:#101218;display:flex;flex-direction:column;gap:14px}.os h3{display:flex;align-items:center;gap:10px;font-size:22px}.os h3 svg{width:26px;height:26px;fill:currentColor}
+.os .meta{color:var(--mu);font-size:14px}.os .btn{align-self:stretch;align-items:center}
+.os details{color:var(--mu);font-size:14px}.os summary{cursor:pointer;color:var(--tx)}.os ol{margin:8px 0 0 18px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.reveal.in{opacity:1;transform:none}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mu);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<header><div class="wrap hd"><a class="logo" href="#top"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7z" fill="none" stroke="#fff" stroke-width="2"/><path d="M8 8v8h8" fill="none" stroke="#f5a524" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>LION<b>MATE</b></a>
+<nav><a href="#demo">Demo</a><a href="#features">Funktionen</a><a href="#preise">Preise</a><a href="#download">Download</a></nav></div></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+<h1>Dein PC hört auf <span>Leon.</span></h1>
+<p class="sub">Sag es oder tipp es – Lionmate schließt Apps, sortiert Dateien, sucht live im Netz und erinnert dich. Für Windows und Mac.</p>
+<div class="dl">
+<a class="btn" href="https://github.com/KilamIP/leon-download/releases/download/v4.30.0/Lionmate-Setup-4.30.0.exe"><span class="r"><svg viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>Für Windows herunterladen</span><small>v4.30.0 · ca. 117 MB</small></a>
+<a class="btn ghost" href="https://github.com/KilamIP/leon-download/releases/download/v4.30.0-mac/Lionmate-4.30.0-mac-arm64.dmg"><span class="r"><svg viewBox="0 0 24 24"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.2c.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.9zM14.1 5.8c.6-.8 1.1-1.8.9-2.8-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.7-.9 2.7 1 .1 2-.5 2.6-1.3z"/></svg>Für Mac herunterladen</span><small>Apple Silicon · v4.30.0 · ca. 117 MB</small></a>
+</div>
+<div class="stage" id="demo"><div class="lap" id="lap">
+<div class="lid" id="lid"><div class="lid-back"></div><div class="lid-front"><span class="cam"></span>
+<div class="screen"><div class="desk" id="desk">
+ <div class="isl" id="isl"><div class="lb"><span class="dot"></span><span id="islTxt">Leon</span><div class="wave"><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="qa"><span data-q="talk">🎙 Sprechen</span><span data-q="Mach Discord zu">🖥 PC steuern</span><span data-q="Erinnere mich um 18 Uhr">⏰ Erinnerungen</span></div></div>
+ <div class="w" id="wBr"><div class="t"><i></i><i></i><i></i>Browser</div><div class="bar"></div><div class="pg"><div></div><div style="width:70%"></div><div style="width:85%"></div></div></div>
+ <div class="w" id="wDis"><div class="t"><i></i><i></i><i></i>Discord</div><div class="bd"><div class="ch"><div></div><div></div><div></div><div></div></div><div class="ms"><div></div><div style="width:70%"></div><div style="width:85%"></div><div style="width:50%"></div></div></div></div>
+ <div class="w" id="wDl"><div class="t"><i></i><i></i><i></i>Downloads</div><div class="files" id="files">
+  <div class="fold" data-k="img" style="left:2%">Bilder</div><div class="fold" data-k="pdf" style="left:35%">PDFs</div><div class="fold" data-k="mus" style="left:68%">Musik</div></div></div>
+ <div class="w" id="wLeon"><div class="t"><i></i><i></i><i></i>Lionmate · Leon</div>
+  <div class="chat" id="chat"><div class="m a">Hey! Ich bin Leon 👋 Klick unten auf einen Befehl oder schreib mir was.</div></div>
+  <form class="inp" id="frm"><button type="button" id="mic" title="Hey Leon"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V22h2v-3.1A7 7 0 0 0 19 12z"/></svg></button><input id="q" placeholder="Frag Leon…" autocomplete="off" enterkeyhint="send"><button class="send" title="Senden"><svg viewBox="0 0 24 24"><path d="M3 20.5 21 12 3 3.5V10l12 2-12 2z"/></svg></button></form></div>
+ <div class="toast" id="toast"><b>⏰ Erinnerung gespeichert</b><small>Heute, 18:00 · Lionmate</small></div>
+ <div class="task" id="task"><i class="l"></i><i class="d" id="tkD"></i><i class="f"></i><i class="b"></i></div>
+</div></div></div></div>
+<div class="base"></div><div class="hinge" id="hinge" title="Auf-/Zuklappen"></div>
+</div>
+<div class="chips" id="chips"><button class="chip">Mach Discord zu</button><button class="chip">Sortier meine Downloads</button><button class="chip">Wie wird das Wetter?</button><button class="chip">Erinnere mich um 18 Uhr</button><button class="chip" data-mic>🎙 Hey Leon</button></div>
+<div class="lapctl"><button class="pill" id="again">↺ Nochmal aufklappen</button><button class="pill" id="reset">Demo zurücksetzen</button></div>
+</div></div></section>
 
-<main>
-<section class="hero"><div class="bg-glow" aria-hidden="true"></div>
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="badge"><i></i><span data-i18n="badge">Für Windows und Mac</span></p>
-      <h1 data-i18n-html="h1">Dein <span class="nw">KI-Begleiter.</span><br><em>Direkt auf <span class="nw">deinem PC.</span></em></h1>
-      <p class="lead" data-i18n="lead">Sprich einfach los: Lionmate hört zu, schaut auf deinen Bildschirm, liest deine Dateien und hilft dir bei Alltag, Schule und Gaming.</p>
-      <div class="cta-row">
-        <a class="btn btn-lg" href="https://github.com/KilamIP/leon-download/releases/download/v4.30.0/Lionmate-Setup-4.30.0.exe" download><span data-i18n="cta">Für Windows herunterladen</span><small>v4.30.0 · ca. 117 MB</small></a>
-        <a class="btn btn-ghost btn-lg" href="#preise" data-i18n="ctaPreis">Preise ansehen</a>
-      </div>
-      <ul class="facts"><li><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" /></svg><span data-i18n="fact1">7 Tage kostenlos testen</span></li><li><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" /></svg><span data-i18n="fact2">Windows 10 und 11</span></li><li><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" /></svg><span data-i18n="fact3">Auch für Mac (Apple Silicon)</span></li></ul>
-    </div>
-    <div class="hero-vis reveal" aria-hidden="true">
-      <div class="laptop dev"><div class="lid"><div class="screen">
-        <div class="ui app">
-          <aside class="side"><div class="side-logo"><i></i>Lionmate</div><span class="si on" data-i18n="uiChat">Chat</span><span class="si" data-i18n="uiRem">Erinnerungen</span><span class="si" data-i18n="uiFiles">Dateien</span><span class="si" data-i18n="uiMem">Gedächtnis</span></aside>
-          <div class="main">
-            <div class="msg me" data-i18n="uiQ1">Hey, was steht heute an?</div>
-            <div class="msg ai" data-i18n="uiA1">Du hast um 16 Uhr Training. Soll ich dich erinnern?</div>
-            <div class="msg me" data-i18n="uiQ2">Ja bitte!</div>
-            <div class="msg ai ok"><b>✓</b> <span data-i18n="uiA2">Erinnerung für 15:45 Uhr gesetzt.</span></div>
-            <div class="input"><span data-i18n="uiAsk">Frag Lionmate…</span><i></i></div>
-          </div></div>
-      </div></div><div class="base"></div></div>
-      <div class="chip-float c1"><i class="dot"></i><span data-i18n="float1">Bereit per Sprache</span></div>
-    </div>
-  </div>
-</section>
+<section class="sec" id="features"><div class="wrap reveal">
+<p class="eyebrow">Funktionen</p><h2>Ein Begleiter, der wirklich was macht.</h2><p class="lead">Kein reiner Chatbot: Leon handelt direkt auf deinem Computer – und fragt bei wichtigen Schritten vorher nach.</p>
+<div class="grid">
+<div class="card"><div class="ic">🖥</div><h3>Steuert deinen PC</h3><p>Apps öffnen und schließen, Fenster verwalten, klicken, tippen und scrollen – direkt aus dem Chat.</p></div>
+<div class="card"><div class="ic">🎙</div><h3>Sprechen statt tippen</h3><p>Mikrofon-Button im Chat oder „Hey Leon“ – ganz nebenbei, auch beim Zocken.</p></div>
+<div class="card"><div class="ic">🗂</div><h3>Räumt Dateien auf</h3><p>Sortiert Downloads in Ordner, legt Ordner an und verschiebt Dateien nach deinem Okay.</p></div>
+<div class="card"><div class="ic">🌐</div><h3>Live im Netz</h3><p>Wetter, News, Preise: Leon sucht aktuelle Infos live, statt zu raten.</p></div>
+<div class="card"><div class="ic">⏰</div><h3>Erinnerungen &amp; Routinen</h3><p>„Erinnere mich um 18 Uhr“ oder jeden Abend automatisch den Downloads-Ordner aufräumen.</p></div>
+<div class="card"><div class="ic">🏝</div><h3>Die Insel</h3><p>Schwebt oben auf dem Bildschirm, immer bereit. Datei draufziehen und dazu fragen.</p></div>
+</div></div></section>
 
-<section class="plat reveal"><div class="wrap plat-row">
-  <p data-i18n="platT">Verfügbar für</p>
-  <div class="plat-item on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zM11.5 4.4L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.500zM11.5 12.5H21V21l-9.500-1.400z"/></svg><b>Windows</b><span class="tag ok" data-i18n="now">Jetzt verfügbar</span></div>
-  <div class="plat-item on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.7c0-2.300 1.900-3.400 2-3.500-1.100-1.600-2.800-1.800-3.400-1.800-1.400-.1-2.800.9-3.500.9s-1.800-.8-3-.8c-1.500 0-3 .9-3.800 2.300-1.600 2.800-.4 7 1.200 9.300.8 1.100 1.700 2.400 2.900 2.300 1.200 0 1.600-.7 3-.7s1.800.7 3 .7 2-1.100 2.800-2.200c.9-1.300 1.200-2.500 1.300-2.600-.1 0-2.500-1-2.500-3.900zM14.100 5.800c.6-.8 1.100-1.800.9-2.800-.9 0-2 .6-2.600 1.400-.6.700-1.100 1.700-.9 2.700 1 .1 2-.5 2.600-1.300z"/></svg><b>Mac</b><span class="tag" data-i18n="soon">Jetzt verfügbar</span></div>
-</div></section>
+<section class="sec" id="preise"><div class="wrap reveal">
+<p class="eyebrow">Preise</p><h2>Ein Abo. Klar und fair.</h2><p class="lead">Starte mit 7 Tagen kostenlos testen. Danach Plus für 10 € im Monat.</p>
+<div class="plans">
+<div class="plan"><b>Basic</b><div class="pr">5 €<span> / Monat</span></div><span class="tg">Kommt bald</span></div>
+<div class="plan main"><b>Plus</b><div class="pr">10 €<span> / Monat</span></div><p style="color:var(--mu);font-size:14px;margin-bottom:14px">7 Tage kostenlos · Updates inklusive</p><a class="btn" href="#download" style="width:100%;align-items:center">Jetzt testen</a></div>
+<div class="plan"><b>Pro</b><div class="pr">20 €<span> / Monat</span></div><span class="tg">Kommt bald</span></div>
+</div></div></section>
 
-<section class="sec" id="modi"><div class="wrap">
-  <div class="sec-head reveal"><p class="eyebrow" data-i18n="mEyebrow">Modi</p><h2 data-i18n="mTitle">Ein Begleiter. Für jede Situation.</h2><p class="sec-sub" data-i18n="mSub">Wechsle oben zwischen Privat und Firma. Gaming läuft in beiden.</p></div>
-  <div class="cards three" id="modeCards"></div>
-</div></section>
-
-<section class="sec alt" id="insel"><div class="wrap insel-grid">
-  <div class="insel-copy reveal">
-    <p class="eyebrow" data-i18n="iEyebrow">Neu: die Insel</p>
-    <h2 data-i18n="iTitle">Immer bereit. Nur sprechen.</h2>
-    <p class="sec-sub left" data-i18n="iSub">Die Insel schwebt oben auf deinem Bildschirm. Du sagst etwas, sie hilft. Ohne Tippen.</p>
-    <ul class="flist">
-      <li><i class="ic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></i><div><h3 data-i18n="i1t">Per Sprache gestartet</h3><p data-i18n="i1d">Sag das Weckwort aus deinen Einstellungen, ganz ohne Taste. Oder drücke Strg+Alt+Leertaste.</p></div></li>
-      <li><i class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></i><div><h3 data-i18n="i2t">Schaut auf deinen Bildschirm</h3><p data-i18n="i2d">Lionmate sieht, woran du gerade arbeitest, und hilft dir dabei.</p></div></li>
-      <li><i class="ic"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8zM14 3v5h5"/></svg></i><div><h3 data-i18n="i3t">Datei draufziehen, fragen</h3><p data-i18n="i3d">Zieh ein PDF, Bild oder einen Text auf die Insel und frag per Sprache dazu.</p></div></li>
-      <li><i class="ic"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.500L10.500 19z"/></svg></i><div><h3 data-i18n="i4t">Steuert den PC</h3><p data-i18n="i4d">Öffnet Apps und verschiebt Dateien. Löschen nur, nachdem sie dich gefragt hat.</p></div></li>
-      <li><i class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></i><div><h3 data-i18n="i5t">Suchen, merken, erinnern</h3><p data-i18n="i5d">Websuche, PDF-Zusammenfassungen, Erinnerungen und ein Gedächtnis für das, was dir wichtig ist.</p></div></li>
-    </ul>
-  </div>
-  <div class="insel-vis reveal" aria-hidden="true">
-    <div class="monitor dev"><div class="mbezel"><div class="mscreen">
-      <div class="wallpaper"></div>
-      <div class="ui island-ui">
-        <div class="island"><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span data-i18n="uiListen">Ich höre zu…</span></div>
-        <div class="win"><div class="win-bar"><i></i><i></i><i></i></div><div class="win-body"><div class="l w80"></div><div class="l w60"></div><div class="l w90"></div><div class="l w40"></div><div class="l w70"></div></div></div>
-        <div class="filecard"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8zM14 3v5h5"/></svg><span>Mathe-Aufgaben.pdf</span></div>
-        <div class="bubble" data-i18n="uiBub">Fass mir das PDF zusammen.</div>
-      </div></div></div><div class="neck"></div><div class="mfoot"></div></div>
-  </div>
-</div></section>
-
-<section class="sec" id="preise"><div class="wrap">
-  <div class="sec-head reveal"><p class="eyebrow" data-i18n="pEyebrow">Preise</p><h2 data-i18n="pTitle">Ein Abo. Klar und fair.</h2><p class="sec-sub" data-i18n="pSub">Starte mit 7 Tagen kostenlos testen. Danach Plus für 10 € im Monat.</p></div>
-  <div class="plans reveal">
-    <article class="plan soon-plan"><p class="plan-name">Basic</p><p class="price"><b>5 €</b><span data-i18n="perMonth">/ Monat</span></p><span class="tag" data-i18n="soon">Kommt bald</span></article>
-    <article class="plan main-plan"><span class="ribbon" data-i18n="launch">Zum Start</span><p class="plan-name">Plus</p><p class="price"><b>10 €</b><span data-i18n="perMonth">/ Monat</span></p><p class="trial" data-i18n="trial">7 Tage kostenlos testen</p>
-      <ul><li><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></svg><span data-i18n="pl1">Die Insel mit Sprache, Bildschirm und Dateien</span></li><li><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></svg><span data-i18n="pl2">Privat-, Firmen- und Gaming-Modus</span></li><li><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></svg><span data-i18n="pl3">Websuche, PDFs, Erinnerungen und Gedächtnis</span></li><li><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></svg><span data-i18n="pl4">Updates inklusive</span></li></ul>
-      <a class="btn btn-lg full" href="https://github.com/KilamIP/leon-download/releases/download/v4.30.0/Lionmate-Setup-4.30.0.exe" download><span data-i18n="cta2">Herunterladen und testen</span><small>Windows · v4.30.0 · ca. 117 MB</small></a></article>
-    <article class="plan soon-plan"><p class="plan-name">Pro</p><p class="price"><b>20 €</b><span data-i18n="perMonth">/ Monat</span></p><span class="tag" data-i18n="soon">Kommt bald</span></article>
-  </div>
-</div></section>
+<section class="sec" id="download"><div class="wrap reveal">
+<p class="eyebrow">Download</p><h2>Hol dir Leon.</h2><p class="lead">Kostenlos herunterladen und 7 Tage testen.</p>
+<div class="dlbox">
+<div class="os"><h3><svg viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>Windows</h3><p class="meta">Windows 10 und 11 · v4.30.0 · ca. 117 MB</p>
+<a class="btn" href="https://github.com/KilamIP/leon-download/releases/download/v4.30.0/Lionmate-Setup-4.30.0.exe">Für Windows herunterladen</a>
+<details><summary>Installationshinweis</summary><ol><li>Lionmate-Setup-4.30.0.exe öffnen.</li><li>Falls Windows SmartScreen warnt: „Weitere Informationen“ → „Trotzdem ausführen“.</li><li>Leon starten und loslegen.</li></ol></details></div>
+<div class="os"><h3><svg viewBox="0 0 24 24"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.2c.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.9zM14.1 5.8c.6-.8 1.1-1.8.9-2.8-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.7-.9 2.7 1 .1 2-.5 2.6-1.3z"/></svg>Mac</h3><p class="meta">Apple Silicon (M1–M4) · v4.30.0 · ca. 117 MB</p>
+<a class="btn" href="https://github.com/KilamIP/leon-download/releases/download/v4.30.0-mac/Lionmate-4.30.0-mac-arm64.dmg">Für Mac herunterladen</a>
+<details><summary>Installationshinweis</summary><ol><li>Lionmate-4.30.0-mac-arm64.dmg öffnen und Lionmate in „Programme“ ziehen.</li><li>Beim ersten Start: Rechtsklick auf Lionmate → „Öffnen“ → „Öffnen“ bestätigen.</li><li>Alternativ: Systemeinstellungen → Datenschutz &amp; Sicherheit → „Dennoch öffnen“.</li></ol></details></div>
+</div></div></section>
 </main>
-
-<footer class="foot"><div class="wrap">
-  <div class="foot-cta reveal"><h2 data-i18n="footT">Bereit für Lionmate?</h2><p data-i18n="footD">In einer Minute auf deinem Windows PC installiert.</p>
-    <div class="cta-row center"><a class="btn btn-lg" href="https://github.com/KilamIP/leon-download/releases/download/v4.30.0/Lionmate-Setup-4.30.0.exe" download><span data-i18n="cta">Für Windows herunterladen</span><small>v4.30.0 · ca. 117 MB</small></a><a class="btn btn-ghost btn-lg" href="https://github.com/KilamIP/leon-download/releases/download/v4.30.0-mac/Lionmate-4.30.0-mac-arm64.dmg" download><span data-i18n="macCta">Für Mac herunterladen</span><small>Apple Silicon · v4.30.0</small></a></div></div>
-  <p class="copy">© 2026 Lionmate</p>
-</div></footer>
-<script src="assets/app.js?v=12"></script></body></html>
+<footer><div class="wrap">© 2026 Lionmate · Leon – dein KI-Begleiter</div></footer>
+<script>
+(()=>{const $=s=>document.querySelector(s),lap=$('#lap'),chat=$('#chat'),isl=$('#isl'),islTxt=$('#islTxt');
+const open=()=>{lap.classList.remove('open');setTimeout(()=>lap.classList.add('open'),60)};
+setTimeout(()=>lap.classList.add('open'),500);
+$('#again').onclick=open;$('#hinge').onclick=()=>lap.classList.toggle('open');
+if(matchMedia('(hover:hover)').matches){const st=$('.stage');st.addEventListener('mousemove',e=>{const r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;lap.style.transform='rotateX('+(8-y*8)+'deg) rotateY('+(x*12)+'deg)'});st.addEventListener('mouseleave',()=>lap.style.transform='')}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const add=(h,c)=>{const d=document.createElement('div');d.className='m '+c;d.innerHTML=h;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d};
+const think=async(t,ms=900)=>{const d=add(t?t+' <span class="dots"><i></i><i></i><i></i></span>':'<span class="dots"><i></i><i></i><i></i></span>','s');await wait(ms);d.remove()};
+const files=[['urlaub.jpg','img'],['Rechnung.pdf','pdf'],['beat_v3.mp3','mus'],['screenshot.png','img'],['Mathe.pdf','pdf'],['mix_final.wav','mus'],['meme.jpg','img']];
+const fbox=$('#files');let fel=[];
+function scatter(){fel.forEach(e=>e.remove());fel=files.map(([n,k],i)=>{const e=document.createElement('div');e.className='fi '+k;e.textContent=n;e.dataset.k=k;e.style.left=(5+((i*37)%62))+'%';e.style.top=(4+((i*23)%48))+'%';e.style.transform='rotate('+((i%3-1)*6)+'deg)';fbox.appendChild(e);return e});fbox.querySelectorAll('.fold').forEach(f=>f.classList.remove('on'))}
+scatter();
+const acts={
+discord:async()=>{const w=$('#wDis');if(w.style.display==='none'){await think('',600);add('Discord ist schon zu 😉','a');return}
+await think('Schließe Discord');w.classList.add('closing');$('#tkD').classList.add('gone');await wait(600);w.style.display='none';add('✓ Discord ist geschlossen.','a')},
+downloads:async()=>{await think('Sortiere Downloads',800);fbox.querySelectorAll('.fold').forEach(f=>f.classList.add('on'));await wait(300);const pos={img:2,pdf:35,mus:68},cnt={img:0,pdf:0,mus:0};
+fel.forEach((e,i)=>setTimeout(()=>{const k=e.dataset.k;e.style.left=(pos[k]+1)+'%';e.style.top=(50+cnt[k]++*11)+'%';e.style.transform='scale(.8)'},i*140));await wait(1400);add('✓ 7 Dateien sortiert: 3 Bilder, 2 PDFs, 2 Musik.','a')},
+weather:async()=>{await think('🌐 Suche im Internet',1300);add('<div class="wx"><small>Berlin · heute</small><b>3° ☁️</b>bewölkt, später leichter Regen<br><small>Max 5° · Min 0° · Wind 14 km/h</small></div>','a');add('Nimm lieber eine Jacke mit 🧥','a')},
+remind:async()=>{await think('',700);add('✓ Erinnerung für heute 18:00 Uhr angelegt.','a');const t=$('#toast');t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3200)}};
+const route=t=>{t=t.toLowerCase();if(/discord|schlie|zu\b/.test(t))return acts.discord;if(/download|sortier|aufr/.test(t))return acts.downloads;if(/wetter|regen|temperatur/.test(t))return acts.weather;if(/erinner|uhr|wecker/.test(t))return acts.remind;return null};
+let busy=false;
+async function run(t){if(busy||!t.trim())return;busy=true;document.querySelectorAll('.chip').forEach(c=>c.disabled=true);add(t.replace(/</g,'&lt;'),'u');const f=route(t);
+if(f)await f();else{await think('',800);add('Das kann ich in der echten App! Probier hier: „Mach Discord zu“, „Sortier meine Downloads“, „Wie wird das Wetter?“ oder „Erinnere mich um 18 Uhr“.','a')}
+busy=false;document.querySelectorAll('.chip').forEach(c=>c.disabled=false)}
+async function mic(){if(busy)return;isl.classList.remove('big');isl.classList.add('listen');islTxt.textContent='Hey Leon…';$('#mic').style.background='var(--ac)';await wait(1700);isl.classList.remove('listen');islTxt.textContent='Leon';$('#mic').style.background='';const opts=['Mach Discord zu','Sortier meine Downloads','Wie wird das Wetter?','Erinnere mich um 18 Uhr'];run(opts[Math.floor(Math.random()*opts.length)])}
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>c.hasAttribute('data-mic')?mic():run(c.textContent));
+$('#mic').onclick=mic;
+$('#frm').onsubmit=e=>{e.preventDefault();const q=$('#q');run(q.value);q.value=''};
+isl.onclick=e=>{const q=e.target.closest('[data-q]');if(q&&isl.classList.contains('big')){e.stopPropagation();isl.classList.remove('big');q.dataset.q==='talk'?mic():run(q.dataset.q);return}isl.classList.toggle('big')};
+$('#reset').onclick=()=>{const w=$('#wDis');w.style.display='';w.classList.remove('closing');$('#tkD').classList.remove('gone');scatter();chat.innerHTML='';add('Hey! Ich bin Leon 👋 Klick unten auf einen Befehl oder schreib mir was.','a')};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+})();
+<\/script></body></html>
