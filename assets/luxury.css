@@ -1,0 +1,896 @@
+/* ==========================================================================
+   LIONMATE — DARK-LUXURY STUDIO UPGRADE (Apple / Linear Grade)
+   ========================================================================== */
+
+:root {
+  --bg: #040508;
+  --surface: #090b10;
+  --surface-2: #0f121a;
+  --border: rgba(255, 255, 255, 0.085);
+  --border-hi: rgba(255, 255, 255, 0.16);
+  --text: #f5f7fb;
+  --muted: #98a1b5;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Mode-adaptive button & badge tokens (Business default) */
+  --cta-bg: linear-gradient(135deg, #2563eb 0%, #3b82f6 52%, #1d4ed8 100%);
+  --cta-bg-hover: linear-gradient(135deg, #3b82f6 0%, #60a5fa 50%, #2563eb 100%);
+  --cta-text: #ffffff;
+  --cta-shadow: 0 12px 34px -6px rgba(37, 99, 235, 0.62), 0 0 0 1px rgba(147, 197, 253, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  --cta-shadow-hover: 0 18px 44px -6px rgba(59, 130, 246, 0.78), 0 0 0 1px rgba(191, 219, 254, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  --badge-bg: linear-gradient(135deg, #e7c96b 0%, #c9a227 100%);
+  --badge-text: #0a0b0f;
+}
+
+body.mode-privat {
+  --cta-bg: linear-gradient(135deg, #7c3aed 0%, #9333ea 52%, #0891b2 135%);
+  --cta-bg-hover: linear-gradient(135deg, #8b5cf6 0%, #a855f7 52%, #06b6d4 135%);
+  --cta-text: #ffffff;
+  --cta-shadow: 0 12px 36px -6px rgba(124, 58, 237, 0.65), 0 0 0 1px rgba(196, 181, 253, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+  --cta-shadow-hover: 0 18px 46px -6px rgba(139, 92, 246, 0.82), 0 0 0 1px rgba(216, 180, 254, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.48);
+  --badge-bg: linear-gradient(135deg, #7c3aed 0%, #06b6d4 125%);
+  --badge-text: #ffffff;
+}
+
+html, body {
+  background: #040508;
+  color: var(--text);
+}
+
+/* Subtle architectural grid + refined grain */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 34%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 34%, #000 0%, transparent 78%);
+}
+
+.noise {
+  opacity: 0.024;
+}
+
+.vignette {
+  background: radial-gradient(ellipse 88% 82% at 50% 42%, transparent 48%, rgba(2, 3, 6, 0.84) 100%);
+}
+
+/* ==========================================================================
+   1. FLOATING LIQUID-GLASS TOP NAVIGATION
+   ========================================================================== */
+.topbar {
+  top: 14px;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  width: min(1260px, calc(100% - 32px));
+  padding: 8px 14px 8px 18px;
+  border-radius: 999px;
+  background: rgba(9, 11, 17, 0.72);
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  gap: 14px;
+}
+
+.brand {
+  gap: 9px;
+  font-size: 12.5px;
+  letter-spacing: 0.24em;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  margin-right: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 0 18px rgba(var(--glow-rgb), 0.35);
+}
+
+.nav-links {
+  gap: 24px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.64);
+}
+.nav-links a {
+  position: relative;
+  padding: 4px 0;
+  transition: color 0.25s var(--ease);
+}
+.nav-links a:hover {
+  color: #ffffff;
+}
+
+.top-actions {
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Mode Switcher — crisp segmented liquid glass */
+.mode-switch {
+  margin-right: 4px;
+  padding: 3px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+.mode-switch button {
+  padding: 6px 13px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.62);
+  transition: color 0.25s var(--ease), background 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.mode-switch button:hover:not(.active) {
+  color: rgba(255, 255, 255, 0.9);
+}
+.mode-switch button.active {
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(var(--glow-rgb), 0.46), rgba(var(--glow2-rgb), 0.24));
+  box-shadow:
+    0 2px 14px rgba(var(--glow-rgb), 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.lang-toggle {
+  padding: 3px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.lang-toggle button {
+  padding: 5px 8px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.lang-toggle button.active {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.top-dl {
+  padding: 7px 13px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.top-dl.win {
+  background: var(--cta-bg);
+  color: var(--cta-text);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 4px 18px rgba(var(--glow-rgb), 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+.top-dl.win:hover {
+  background: var(--cta-bg-hover);
+  border-color: rgba(255, 255, 255, 0.36);
+  transform: translateY(-1px);
+}
+.top-dl.mac:hover {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.26);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   2. CINEMA HERO & MULTI-LAYER STUDIO LIGHTING
+   ========================================================================== */
+.stage-sticky {
+  padding: 86px 24px 26px;
+}
+
+.cola-glow {
+  inset: -12% -15% -18% -15%;
+  background:
+    radial-gradient(ellipse 46% 36% at 50% 92%, rgba(var(--glow-rgb), 0.38) 0%, rgba(var(--glow2-rgb), 0.14) 44%, transparent 74%),
+    radial-gradient(ellipse 38% 30% at 50% 40%, rgba(var(--glow-rgb), 0.18) 0%, transparent 68%),
+    radial-gradient(ellipse 24% 22% at 50% 18%, rgba(255, 255, 255, 0.055) 0%, transparent 70%);
+  filter: blur(36px);
+}
+
+.floor-glow {
+  top: 56%;
+  width: min(820px, 90vw);
+  height: 110px;
+  background: radial-gradient(ellipse at center, rgba(var(--glow-rgb), 0.26) 0%, rgba(var(--glow2-rgb), 0.09) 46%, transparent 74%);
+  filter: blur(28px);
+}
+
+/* Subtle mode-adaptive ambient rings & micro-dust (replaces harsh red) */
+.pl-ring {
+  border-color: rgba(var(--glow-rgb), 0.085) !important;
+}
+.pl-particles i {
+  background: rgba(255, 255, 255, 0.55) !important;
+  box-shadow: 0 0 8px rgba(var(--glow-rgb), 0.65) !important;
+  opacity: 0.45;
+}
+
+/* ==========================================================================
+   3. MACBOOK PRO-GRADE 3D LAPTOP & CLEAN MINI-DESKTOP
+   ========================================================================== */
+.laptop-rig {
+  width: min(636px, 86vw);
+}
+
+.laptop-screen-frame {
+  border-radius: 18px 18px 7px 7px;
+  padding: 9px 9px 10px;
+  background: linear-gradient(180deg, #242731 0%, #111319 42%, #090a0e 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 34px 90px rgba(0, 0, 0, 0.92),
+    0 0 0 1px rgba(0, 0, 0, 0.85),
+    0 0 65px -10px rgba(var(--glow-rgb), 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+/* Subtle MacBook Pro camera notch on top bezel */
+.webcam-dot {
+  top: 0;
+  width: 68px;
+  height: 11px;
+  border-radius: 0 0 8px 8px;
+  background: #07080b;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 25;
+}
+.webcam-dot::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #6ee7b7, #0f172a 70%);
+  box-shadow: 0 0 4px rgba(110, 231, 183, 0.55);
+}
+
+.laptop-screen {
+  border-radius: 10px;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% -5%, rgba(var(--glow-rgb), 0.22), transparent 64%),
+    linear-gradient(180deg, #0b0d14 0%, #06070c 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Diagonal anti-reflective glass sheen */
+.laptop-screen::after {
+  background: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0.065) 0%,
+    rgba(255, 255, 255, 0.015) 28%,
+    transparent 44%,
+    transparent 82%,
+    rgba(255, 255, 255, 0.025) 100%
+  );
+}
+
+/* Machined Space-Black aluminum unibody base */
+.laptop-base-wrap {
+  width: 112%;
+  left: -6%;
+  height: 28px;
+}
+
+.laptop-hinge {
+  top: -2px;
+  left: 16%;
+  right: 16%;
+  height: 5px;
+  background: linear-gradient(180deg, #0a0b0f 0%, #262934 60%, #0e1016 100%);
+}
+
+.laptop-deck {
+  height: 20px;
+  border-radius: 3px 3px 16px 16px;
+  background: linear-gradient(
+    180deg,
+    #454959 0%,
+    #2b2e3a 16%,
+    #1c1e26 52%,
+    #101218 88%,
+    #08090d 100%
+  );
+  border-top: 1px solid rgba(255, 255, 255, 0.34);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.9);
+  box-shadow:
+    0 24px 52px rgba(0, 0, 0, 0.92),
+    0 6px 16px rgba(0, 0, 0, 0.75),
+    0 0 42px -6px rgba(var(--glow-rgb), 0.24),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.65);
+}
+
+.laptop-notch {
+  width: 82px;
+  height: 5px;
+  border-radius: 0 0 6px 6px;
+  background: linear-gradient(180deg, #090a0e, #181a22);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.laptop-keys-hint {
+  width: 74%;
+  height: 3px;
+  margin-top: 5px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.2) 0 12px,
+    transparent 12px 16px
+  );
+  opacity: 0.42;
+  filter: drop-shadow(0 0 4px rgba(var(--glow-rgb), 0.4));
+}
+
+.laptop-reflection {
+  width: 92%;
+  height: 28px;
+  margin: 2px auto 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(var(--glow-rgb), 0.22) 45%,
+    transparent 74%
+  );
+  filter: blur(12px);
+}
+
+/* ====== INSIDE LAPTOP SCREEN: ZERO OVERLAP + HIGH CONTRAST ====== */
+.os-top {
+  padding: 8px 12px 4px;
+  font-size: 9.5px;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.dyn-island {
+  top: 6px;
+  padding: 3.5px 12px;
+  background: rgba(5, 6, 10, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.78), 0 0 14px rgba(var(--glow-rgb), 0.25);
+  font-size: 9.5px;
+}
+
+/* Reserve dedicated bottom shelf for the floating glass dock! */
+.os-body {
+  padding: 6px 11px 44px;
+  gap: 9px;
+}
+
+.leon-panel {
+  background: rgba(13, 15, 23, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 11px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.leon-panel-head {
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.leon-badge {
+  background: rgba(var(--glow-rgb), 0.18);
+  border: 1px solid rgba(var(--glow-rgb), 0.42);
+  color: #f4f7ff;
+  font-weight: 600;
+}
+
+.msg {
+  padding: 6px 9px;
+  border-radius: 9px;
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+.msg.bot {
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+}
+
+.cmd-chips {
+  padding: 5px 8px 4px;
+  gap: 4px;
+  background: rgba(0, 0, 0, 0.24);
+}
+.cmd-chip {
+  font-size: 9px;
+  padding: 3.5px 7.5px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+}
+.cmd-chip:hover {
+  background: rgba(var(--glow-rgb), 0.28);
+  border-color: rgba(var(--glow-rgb), 0.65);
+}
+
+.chat-input-row {
+  padding: 5px 7px;
+  background: rgba(0, 0, 0, 0.36);
+}
+.chat-input-row input {
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 4.5px 8px;
+}
+
+.mini-win {
+  background: rgba(14, 16, 24, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 8px 9px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Sleek macOS-style floating glass dock (no overlap!) */
+.pl-dock {
+  bottom: 7px !important;
+  gap: 5px !important;
+  padding: 4px 8px !important;
+  border-radius: 12px !important;
+  background: rgba(13, 15, 22, 0.82) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+}
+.pl-dock button {
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 7px !important;
+  font-size: 13px !important;
+  background: rgba(255, 255, 255, 0.065) !important;
+  transition: transform 0.2s var(--ease), background 0.2s var(--ease) !important;
+}
+.pl-dock button:hover {
+  transform: translateY(-3px) scale(1.12) !important;
+  background: rgba(var(--glow-rgb), 0.32) !important;
+}
+
+.pl-pop {
+  bottom: 42px !important;
+  background: rgba(13, 15, 22, 0.92) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72) !important;
+}
+.pl-pop button {
+  background: var(--cta-bg) !important;
+}
+.pl-eq span {
+  background: var(--accent) !important;
+}
+
+/* Refined Leon Cursor — sleek precision pointer instead of harsh red pin */
+.pl-cursor {
+  width: 11px !important;
+  height: 11px !important;
+  left: 74%;
+  top: 66%;
+  background: #ffffff !important;
+  border: 2px solid var(--accent) !important;
+  border-radius: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  box-shadow: 0 0 14px rgba(var(--glow-rgb), 0.85), 0 0 4px #ffffff !important;
+  opacity: 0.9 !important;
+}
+.pl-ripple {
+  border-color: var(--accent) !important;
+}
+
+/* ==========================================================================
+   4. HERO TYPOGRAPHY, 3D CAROUSEL CARDS & HIGH-CONTRAST LUXURY BUTTONS
+   ========================================================================== */
+.arc-card {
+  border-radius: 22px;
+  padding: 18px;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.065) 0%, rgba(10, 12, 18, 0.92) 65%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 28px 64px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.arc-card::before {
+  opacity: 0.24;
+}
+.arc-card:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+.arc-card .ac-icon {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Fix mode-anim so 3D carousel cards NEVER lose their 3D transform! */
+body.mode-anim .arc-card {
+  animation: msCardFade 0.45s ease !important;
+}
+@keyframes msCardFade {
+  0% { opacity: 0.35; }
+  100% { opacity: 1; }
+}
+
+.hero-meta {
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.hero-kicker {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.hero-title {
+  font-size: clamp(2.4rem, 6.2vw, 4.9rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  background: linear-gradient(180deg, #ffffff 0%, #eef2f9 54%, #9aa3b8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 34px rgba(var(--glow-rgb), 0.32));
+}
+
+.hero-sub {
+  font-size: clamp(13.5px, 1.35vw, 15.5px);
+  line-height: 1.55;
+  color: rgba(226, 232, 245, 0.74);
+  max-width: 550px;
+}
+
+.stage-controls {
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.ctrl-pill {
+  padding: 5.5px 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.hero-ctas {
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.btn-glow {
+  padding: 13px 26px;
+  background: var(--cta-bg);
+  color: var(--cta-text);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: var(--cta-shadow);
+  letter-spacing: 0.01em;
+}
+.btn-glow:hover {
+  background: var(--cta-bg-hover);
+  box-shadow: var(--cta-shadow-hover);
+  transform: translateY(-2px);
+}
+.btn-glow small {
+  color: rgba(255, 255, 255, 0.86);
+  font-weight: 500;
+}
+
+.btn-glass {
+  padding: 13px 24px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.scroll-hint {
+  margin-top: 4px;
+  color: rgba(255, 255, 255, 0.36);
+}
+
+/* ==========================================================================
+   5. BENTO FEATURE CARDS, PRICING TIERS & DOWNLOAD CENTERPIECE
+   ========================================================================== */
+.section {
+  max-width: 1120px;
+  padding: 104px 24px;
+}
+
+.section::before {
+  content: "";
+  display: block;
+  width: min(560px, 80%);
+  height: 1px;
+  margin: 0 auto 72px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+}
+
+.sec-eyebrow {
+  letter-spacing: 0.28em;
+  color: rgba(var(--glow-rgb), 0.95);
+  margin-bottom: 12px;
+}
+
+.sec-title {
+  font-size: clamp(2rem, 3.8vw, 3.1rem);
+  letter-spacing: -0.03em;
+  background: linear-gradient(180deg, #ffffff 0%, #dbe2f0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 14px;
+}
+
+.sec-sub {
+  font-size: 15.5px;
+  color: var(--muted);
+  margin-bottom: 52px;
+}
+
+/* Bento Feature Cards */
+.feat-grid {
+  gap: 18px;
+}
+
+.feat-card {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(var(--glow-rgb), 0.08), transparent 65%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.042) 0%, rgba(10, 12, 18, 0.94) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 22px;
+  padding: 26px 24px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.11);
+}
+.feat-card:hover {
+  border-color: rgba(var(--glow-rgb), 0.48);
+  transform: translateY(-5px);
+  box-shadow:
+    0 28px 60px rgba(0, 0, 0, 0.65),
+    0 0 36px -12px rgba(var(--glow-rgb), 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.feat-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, rgba(var(--glow-rgb), 0.18), rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(var(--glow-rgb), 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  margin-bottom: 18px;
+}
+
+.feat-card h3 {
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #f8faff;
+  margin-bottom: 9px;
+}
+.feat-card p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #9ba4b8;
+}
+
+/* Pricing Cards */
+.pricing-grid {
+  gap: 20px;
+}
+
+.price-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.036) 0%, rgba(9, 11, 17, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 26px;
+  padding: 32px 26px;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  transition: transform 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.price-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.price-card.featured {
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(var(--glow-rgb), 0.2), transparent 68%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(10, 12, 19, 0.98) 100%);
+  border: 1px solid rgba(var(--glow-rgb), 0.52);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.65),
+    0 0 65px -15px rgba(var(--glow-rgb), 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* High-contrast badge & featured CTA */
+.price-badge {
+  background: var(--badge-bg) !important;
+  color: var(--badge-text) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.price-card.featured .price-cta,
+.price-cta.btn-glow {
+  background: var(--cta-bg) !important;
+  color: var(--cta-text) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  box-shadow: var(--cta-shadow) !important;
+}
+.price-card.featured .price-cta:hover {
+  background: var(--cta-bg-hover) !important;
+  box-shadow: var(--cta-shadow-hover) !important;
+}
+
+/* Download Centerpiece Box */
+.dl-box {
+  background:
+    radial-gradient(ellipse 75% 75% at 50% 100%, rgba(var(--glow-rgb), 0.22), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 50% 0%, rgba(255, 255, 255, 0.055), transparent 65%),
+    linear-gradient(180deg, rgba(16, 18, 28, 0.92), rgba(8, 10, 15, 0.98));
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 30px;
+  padding: 56px 40px;
+  box-shadow:
+    0 36px 84px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.note-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  border-radius: 18px;
+  padding: 20px 22px;
+}
+
+footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.075);
+  padding: 34px 24px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* ==========================================================================
+   6. MOBILE RESPONSIVENESS (ZERO CLIPPING, ZERO DOCK OVERLAP!)
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .nav-links {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .topbar {
+    top: 8px;
+    width: calc(100% - 16px);
+    padding: 7px 10px 7px 12px;
+    border-radius: 20px;
+    gap: 6px;
+  }
+
+  .brand {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    gap: 6px;
+  }
+
+  .brand-logo {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+  }
+
+  .top-actions {
+    gap: 5px;
+  }
+
+  .lang-toggle {
+    padding: 2px;
+  }
+  .lang-toggle button {
+    padding: 4px 6px;
+    font-size: 10.5px;
+  }
+
+  .top-dl {
+    padding: 5.5px 9px;
+    font-size: 10.5px;
+    gap: 4px;
+  }
+  .top-dl svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  /* Clean floating mode switcher right below the glass topbar */
+  .mode-switch {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 56px;
+    margin: 0;
+    z-index: 49;
+    padding: 3px;
+    background: rgba(10, 12, 18, 0.84);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+  .mode-switch button {
+    padding: 6px 11px;
+    font-size: 11.5px;
+  }
+
+  .stage-sticky {
+    padding: 108px 14px 32px;
+    gap: 16px;
+  }
+
+  .laptop-rig {
+    width: 100%;
+    max-width: 362px;
+  }
+
+  .laptop-lid-pivot {
+    aspect-ratio: 16 / 13.4;
+  }
+
+  .laptop-base-wrap {
+    width: 104%;
+    left: -2%;
+  }
+
+  /* Keep dock completely clear of the chat input bar on mobile */
+  .os-body {
+    padding: 6px 7px 42px;
+  }
+
+  .pl-dock {
+    bottom: 6px !important;
+    padding: 3px 7px !important;
+  }
+  .pl-dock button {
+    width: 22px !important;
+    height: 22px !important;
+    font-size: 12px !important;
+  }
+
+  .pl-cursor {
+    left: 86%;
+    top: 52%;
+  }
+
+  .hero-title {
+    font-size: clamp(2.15rem, 10.5vw, 3rem);
+  }
+
+  .section {
+    padding: 68px 16px;
+  }
+  .section::before {
+    margin-bottom: 44px;
+  }
+  .dl-box {
+    padding: 32px 18px;
+    border-radius: 22px;
+  }
+}
