@@ -1,200 +1,1305 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Lionmate – dein KI-Begleiter für Windows und Mac</title>
-<meta name="description" content="Lionmate (Leon) steuert deinen PC per Sprache und Chat: Apps schließen, Downloads sortieren, live suchen, erinnern.">
-<meta name="theme-color" content="#0b0c10">
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lionmate — Dein KI-Begleiter für Windows &amp; Mac</title>
+<meta name="description" content="Lionmate v4.30.0: Steuere deinen PC per Chat oder Sprache (Hey Leon), suche live im Web und automatisiere Routinen. Für Windows und Mac.">
+<meta name="theme-color" content="#030304">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0c10;--bg2:#111319;--line:#23262f;--tx:#eceef3;--mu:#9aa0ad;--ac:#f5a524;--ac2:#ffcf70;--ok:#3ecf8e}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-body{background:radial-gradient(1200px 600px at 50% -10%,#1d1a12 0%,transparent 60%),var(--bg);color:var(--tx);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(11,12,16,.72);border-bottom:1px solid var(--line)}
-.hd{display:flex;align-items:center;justify-content:space-between;height:60px}.logo{display:flex;gap:9px;align-items:center;font-weight:800;letter-spacing:.06em}.logo b{color:var(--ac)}
-nav a{color:var(--mu);margin-left:22px;font-size:14px}nav a:hover{color:var(--tx)}@media(max-width:640px){nav{display:none}}
-.btn{display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;padding:13px 20px;border-radius:14px;font-weight:650;background:linear-gradient(180deg,var(--ac2),var(--ac));color:#1a1204;box-shadow:0 8px 30px -10px rgba(245,165,36,.6);transition:transform .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px -12px rgba(245,165,36,.75)}.btn small{font-weight:500;opacity:.75;font-size:12px}
-.btn.ghost{background:#1a1d25;color:var(--tx);border:1px solid #2e323d;box-shadow:none}.btn.ghost:hover{border-color:#4a4f5c}
-.btn .r{display:flex;align-items:center;gap:9px}.btn svg{width:18px;height:18px;fill:currentColor}
-.hero{padding:56px 0 40px;text-align:center}
-.hero h1{font-size:clamp(34px,6vw,62px);line-height:1.05;letter-spacing:-.03em;font-weight:800}.hero h1 span{background:linear-gradient(90deg,var(--ac2),var(--ac));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.sub{color:var(--mu);max-width:600px;margin:16px auto 0;font-size:18px}
-.dl{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
-/* laptop */
-.stage{perspective:2200px;margin:44px auto 0;max-width:900px;width:100%;padding:0 4px}
-.lap{position:relative;transform-style:preserve-3d;transition:transform .5s ease-out;transform:rotateX(8deg)}
-.lid{position:relative;width:86%;margin:0 auto;aspect-ratio:16/10.2;transform-origin:50% 100%;transform-style:preserve-3d;transform:rotateX(-88deg);transition:transform 1.6s cubic-bezier(.22,1.25,.36,1)}
-.lap.open .lid{transform:rotateX(0deg)}
-.lid-front,.lid-back{position:absolute;inset:0;border-radius:16px 16px 4px 4px;backface-visibility:hidden}
-.lid-back{transform:rotateY(180deg);background:linear-gradient(160deg,#3a3d45,#1f2127 60%,#2b2e35);border:1px solid #4a4d56;display:grid;place-items:center}
-.lid-back:after{content:"";width:44px;height:44px;border-radius:12px;border:2px solid rgba(255,255,255,.25)}
-.lid-front{background:#0a0a0c;border:1px solid #3b3e46;padding:2.2%;box-shadow:0 0 0 2px #24262c inset}
-.cam{position:absolute;top:.9%;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#1c2330}
-.screen{position:relative;width:100%;height:100%;border-radius:6px;overflow:hidden;background:#0d1117;opacity:0;filter:brightness(.2);transition:opacity .8s .9s,filter 1.2s .9s}
-.lap.open .screen{opacity:1;filter:none}
-.lap.open .lid-front{box-shadow:0 0 0 2px #24262c inset,0 0 80px -10px rgba(245,165,36,.25)}
-.base{position:relative;height:20px;margin:0 auto;width:100%;background:linear-gradient(180deg,#5a5e68,#2a2c32 45%,#17181c);border-radius:2px 2px 18px 18px;box-shadow:0 30px 60px -20px #000,0 50px 90px -40px rgba(245,165,36,.25)}
-.base:before{content:"";position:absolute;top:0;left:50%;width:16%;height:7px;margin-left:-8%;background:#1b1c21;border-radius:0 0 10px 10px}
-.deck{width:86%;margin:-2px auto 0;height:0}
-.hinge{position:absolute;left:7%;right:7%;bottom:14px;height:26px;cursor:pointer;z-index:5}
-.lapctl{margin-top:22px;display:flex;justify-content:center;gap:10px}
-.pill{font-size:13px;color:var(--mu);border:1px solid var(--line);background:#12141a;border-radius:99px;padding:7px 14px;cursor:pointer}.pill:hover{color:var(--tx)}
-/* desktop inside */
-.desk{position:absolute;inset:0;background:radial-gradient(80% 90% at 20% 10%,#2a2314,transparent 60%),radial-gradient(70% 80% at 90% 90%,#14223a,transparent 60%),#0e1118;font-size:clamp(7px,1.25vw,12px)}
-.task{position:absolute;bottom:0;left:0;right:0;height:9%;background:rgba(14,16,22,.85);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;gap:2.2%;border-top:1px solid #262a33}
-.task i{width:3.4%;aspect-ratio:1;border-radius:22%;background:#2a2f3a;display:block;transition:opacity .4s,transform .4s}.task i.d{background:#5865f2}.task i.f{background:#e0a33a}.task i.b{background:#3b82f6}.task i.l{background:linear-gradient(135deg,var(--ac2),var(--ac))}.task i.gone{opacity:0;transform:scale(.2);width:0;margin:0 -1.1%}
-.w{position:absolute;background:#171a22;border:1px solid #2c303a;border-radius:7px;overflow:hidden;box-shadow:0 12px 30px -10px #000;transition:transform .55s cubic-bezier(.5,0,.75,0),opacity .55s}
-.w .t{height:1.9em;display:flex;align-items:center;gap:.4em;padding:0 .6em;background:#1f232d;color:#c9ced8;font-weight:600}.w .t i{width:.6em;height:.6em;border-radius:50%;background:#3a3f4b}.w .t i:first-child{background:#ff5f57}
-.w.closing{transform:scale(.4) translateY(60%);opacity:0}
-#wDis{left:3%;top:5%;width:38%;height:46%}#wDis .t{background:#5865f2;color:#fff}
-#wDis .bd{display:flex;height:calc(100% - 1.9em)}#wDis .ch{width:28%;background:#14161c;padding:.5em}#wDis .ch div{height:.6em;border-radius:3px;background:#2a2e38;margin:.45em 0}#wDis .ms{flex:1;padding:.6em}#wDis .ms div{height:.55em;border-radius:3px;background:#2b3040;margin:.6em 0}
-#wDl{left:3%;top:55%;width:38%;height:34%}
-.files{position:relative;height:calc(100% - 1.9em);padding:.4em}
-.fi{position:absolute;padding:.15em .45em;border-radius:4px;font-size:.85em;white-space:nowrap;transition:all .9s cubic-bezier(.65,0,.35,1);background:#232836}
-.fi.img{color:#7dd3fc}.fi.pdf{color:#fca5a5}.fi.mus{color:#c4b5fd}
-.fold{position:absolute;bottom:.4em;width:30%;height:42%;border-radius:5px;border:1px dashed #3a4050;display:flex;align-items:flex-start;justify-content:center;font-size:.8em;color:var(--mu);padding-top:.2em;opacity:0;transition:opacity .5s}.fold.on{opacity:1;border-style:solid;background:#1c2029}
-#wBr{left:22%;top:12%;width:30%;height:40%;z-index:0;opacity:.85}
-#wBr .bar{margin:.5em;height:1.3em;border-radius:99px;background:#252a35}#wBr .pg div{height:.6em;margin:.6em;border-radius:3px;background:#232733}
-/* leon chat */
-#wLeon{right:3%;top:4%;width:47%;height:84%;z-index:3;display:flex;flex-direction:column;background:#12141b}
-#wLeon .t{background:#181b24}
-.chat{flex:1;overflow-y:auto;padding:.7em;display:flex;flex-direction:column;gap:.5em;scrollbar-width:none}.chat::-webkit-scrollbar{display:none}
-.m{max-width:86%;padding:.45em .7em;border-radius:.9em;animation:pop .35s cubic-bezier(.2,1.4,.4,1);line-height:1.35}
-.m.u{align-self:flex-end;background:linear-gradient(180deg,var(--ac2),var(--ac));color:#1a1204;border-bottom-right-radius:.25em}
-.m.a{align-self:flex-start;background:#20242f;border-bottom-left-radius:.25em}
-.m.s{align-self:flex-start;color:var(--mu);font-style:italic;background:none;padding:0 .2em}
-.dots i{display:inline-block;width:.35em;height:.35em;margin:0 .1em;border-radius:50%;background:var(--mu);animation:bl 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
-.wx{background:linear-gradient(135deg,#1e3a5f,#152238);border:1px solid #2b4a75;border-radius:.8em;padding:.6em .8em;min-width:60%}.wx b{font-size:1.9em;display:block;line-height:1.1}.wx small{color:#a9c2e6}
-.inp{display:flex;gap:.4em;padding:.5em;border-top:1px solid #23272f}
-.inp input{flex:1;min-width:0;background:#1b1e27;border:1px solid #2c303a;color:var(--tx);border-radius:99px;padding:.45em .8em;font:inherit;outline:none}.inp input:focus{border-color:var(--ac)}
-.inp button{border:0;border-radius:99px;background:#252a35;color:var(--tx);width:2.3em;font:inherit;cursor:pointer;display:grid;place-items:center}.inp button.send{background:var(--ac);color:#1a1204}
-.inp button svg{width:1.1em;height:1.1em;fill:currentColor}
-/* island */
-.isl{position:absolute;top:2.5%;left:50%;transform:translateX(-50%);z-index:10;background:#000;border-radius:2em;height:2.4em;width:22%;display:flex;align-items:center;justify-content:center;gap:.5em;color:#fff;cursor:pointer;transition:all .55s cubic-bezier(.3,1.4,.5,1);overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.5)}
-.isl .lb{display:flex;align-items:center;gap:.45em;white-space:nowrap}.isl .dot{width:.55em;height:.55em;border-radius:50%;background:var(--ac);box-shadow:0 0 8px var(--ac)}
-.isl.big{width:46%;height:7.4em;border-radius:1.4em;flex-direction:column}
-.isl .qa{display:none;gap:.5em}.isl.big .qa{display:flex}
-.isl .qa span{background:#1d1f26;border-radius:.8em;padding:.4em .7em;font-size:.9em;transition:background .2s}.isl .qa span:hover{background:#2c2f38}
-.wave{display:none;gap:.18em;align-items:center;height:1.2em}.wave i{width:.2em;background:var(--ac);border-radius:2px;animation:wv .9s ease-in-out infinite}.wave i:nth-child(2){animation-delay:.1s}.wave i:nth-child(3){animation-delay:.2s}.wave i:nth-child(4){animation-delay:.3s}.wave i:nth-child(5){animation-delay:.4s}
-.isl.listen{width:34%}.isl.listen .wave{display:flex}
-.toast{position:absolute;right:2%;bottom:11%;z-index:12;width:40%;background:rgba(30,33,42,.95);border:1px solid #343947;border-radius:.7em;padding:.6em .8em;transform:translateX(120%);transition:transform .6s cubic-bezier(.2,1.3,.4,1);box-shadow:0 10px 30px #000}.toast.on{transform:none}.toast b{display:block}.toast small{color:var(--mu)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
-.chip{border:1px solid #31353f;background:#14161c;color:var(--tx);border-radius:99px;padding:9px 15px;font-size:14px;cursor:pointer;transition:all .2s;font-family:inherit}.chip:hover{border-color:var(--ac);color:var(--ac2);transform:translateY(-1px)}
-.chip:disabled{opacity:.5;cursor:wait}
-@keyframes pop{from{transform:scale(.85) translateY(6px);opacity:0}}
-@keyframes bl{50%{opacity:.25}}
-@keyframes wv{0%,100%{height:20%}50%{height:100%}}
-@media(max-width:640px){#wDis,#wDl,#wBr{width:44%}#wLeon{width:52%;right:2%}.desk{font-size:6.5px}.isl.big{width:70%}.toast{width:55%}}
-/* sections */
-.sec{padding:90px 0}.eyebrow{color:var(--ac);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
-.sec h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.02em;line-height:1.1;margin:8px 0 12px}.lead{color:var(--mu);max-width:620px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:36px}
-.card{background:linear-gradient(180deg,#14161d,#101218);border:1px solid var(--line);border-radius:18px;padding:22px;transition:transform .3s,border-color .3s}.card:hover{transform:translateY(-4px);border-color:#3a3420}
-.card .ic{width:40px;height:40px;border-radius:12px;background:#221d10;color:var(--ac);display:grid;place-items:center;font-size:20px;margin-bottom:14px}
-.card h3{font-size:17px;margin-bottom:6px}.card p{color:var(--mu);font-size:14.5px}
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:36px;align-items:stretch}
-.plan{border:1px solid var(--line);border-radius:18px;padding:24px;background:#101218;position:relative}.plan.main{border-color:var(--ac);background:linear-gradient(180deg,#1b1710,#101218)}
-.plan .pr{font-size:34px;font-weight:800;margin:6px 0}.plan .pr span{font-size:14px;color:var(--mu);font-weight:500}.plan .tg{font-size:12px;color:var(--mu);border:1px solid var(--line);border-radius:99px;padding:3px 10px}
-.dlbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:36px}
-.os{border:1px solid var(--line);border-radius:20px;padding:26px;background:#101218;display:flex;flex-direction:column;gap:14px}.os h3{display:flex;align-items:center;gap:10px;font-size:22px}.os h3 svg{width:26px;height:26px;fill:currentColor}
-.os .meta{color:var(--mu);font-size:14px}.os .btn{align-self:stretch;align-items:center}
-.os details{color:var(--mu);font-size:14px}.os summary{cursor:pointer;color:var(--tx)}.os ol{margin:8px 0 0 18px}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.reveal.in{opacity:1;transform:none}
-footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mu);font-size:14px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style></head><body>
-<header><div class="wrap hd"><a class="logo" href="#top"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7z" fill="none" stroke="#fff" stroke-width="2"/><path d="M8 8v8h8" fill="none" stroke="#f5a524" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>LION<b>MATE</b></a>
-<nav><a href="#demo">Demo</a><a href="#features">Funktionen</a><a href="#preise">Preise</a><a href="#download">Download</a></nav></div></header>
-<main id="top">
-<section class="hero"><div class="wrap">
-<h1>Dein PC hört auf <span>Leon.</span></h1>
-<p class="sub">Sag es oder tipp es – Lionmate schließt Apps, sortiert Dateien, sucht live im Netz und erinnert dich. Für Windows und Mac.</p>
-<div class="dl">
-<a class="btn" href="https://github.com/KilamIP/leon-download/releases/download/v4.30.0/Lionmate-Setup-4.30.0.exe"><span class="r"><svg viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>Für Windows herunterladen</span><small>v4.30.0 · ca. 117 MB</small></a>
-<a class="btn ghost" href="https://github.com/KilamIP/leon-download/releases/download/v4.30.0-mac/Lionmate-4.30.0-mac-arm64.dmg"><span class="r"><svg viewBox="0 0 24 24"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.2c.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.9zM14.1 5.8c.6-.8 1.1-1.8.9-2.8-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.7-.9 2.7 1 .1 2-.5 2.6-1.3z"/></svg>Für Mac herunterladen</span><small>Apple Silicon · v4.30.0 · ca. 117 MB</small></a>
-</div>
-<div class="stage" id="demo"><div class="lap" id="lap">
-<div class="lid" id="lid"><div class="lid-back"></div><div class="lid-front"><span class="cam"></span>
-<div class="screen"><div class="desk" id="desk">
- <div class="isl" id="isl"><div class="lb"><span class="dot"></span><span id="islTxt">Leon</span><div class="wave"><i></i><i></i><i></i><i></i><i></i></div></div>
-  <div class="qa"><span data-q="talk">🎙 Sprechen</span><span data-q="Mach Discord zu">🖥 PC steuern</span><span data-q="Erinnere mich um 18 Uhr">⏰ Erinnerungen</span></div></div>
- <div class="w" id="wBr"><div class="t"><i></i><i></i><i></i>Browser</div><div class="bar"></div><div class="pg"><div></div><div style="width:70%"></div><div style="width:85%"></div></div></div>
- <div class="w" id="wDis"><div class="t"><i></i><i></i><i></i>Discord</div><div class="bd"><div class="ch"><div></div><div></div><div></div><div></div></div><div class="ms"><div></div><div style="width:70%"></div><div style="width:85%"></div><div style="width:50%"></div></div></div></div>
- <div class="w" id="wDl"><div class="t"><i></i><i></i><i></i>Downloads</div><div class="files" id="files">
-  <div class="fold" data-k="img" style="left:2%">Bilder</div><div class="fold" data-k="pdf" style="left:35%">PDFs</div><div class="fold" data-k="mus" style="left:68%">Musik</div></div></div>
- <div class="w" id="wLeon"><div class="t"><i></i><i></i><i></i>Lionmate · Leon</div>
-  <div class="chat" id="chat"><div class="m a">Hey! Ich bin Leon 👋 Klick unten auf einen Befehl oder schreib mir was.</div></div>
-  <form class="inp" id="frm"><button type="button" id="mic" title="Hey Leon"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V22h2v-3.1A7 7 0 0 0 19 12z"/></svg></button><input id="q" placeholder="Frag Leon…" autocomplete="off" enterkeyhint="send"><button class="send" title="Senden"><svg viewBox="0 0 24 24"><path d="M3 20.5 21 12 3 3.5V10l12 2-12 2z"/></svg></button></form></div>
- <div class="toast" id="toast"><b>⏰ Erinnerung gespeichert</b><small>Heute, 18:00 · Lionmate</small></div>
- <div class="task" id="task"><i class="l"></i><i class="d" id="tkD"></i><i class="f"></i><i class="b"></i></div>
-</div></div></div></div>
-<div class="base"></div><div class="hinge" id="hinge" title="Auf-/Zuklappen"></div>
-</div>
-<div class="chips" id="chips"><button class="chip">Mach Discord zu</button><button class="chip">Sortier meine Downloads</button><button class="chip">Wie wird das Wetter?</button><button class="chip">Erinnere mich um 18 Uhr</button><button class="chip" data-mic>🎙 Hey Leon</button></div>
-<div class="lapctl"><button class="pill" id="again">↺ Nochmal aufklappen</button><button class="pill" id="reset">Demo zurücksetzen</button></div>
-</div></div></section>
+:root{
+  --bg:#030304;
+  --surface:#0a0a0e;
+  --surface-2:#111118;
+  --border:rgba(255,255,255,.09);
+  --border-hi:rgba(255,255,255,.18);
+  --text:#f5f6fa;
+  --muted:#9ca3b8;
+  --accent:#a855f7;
+  --accent2:#ec4899;
+  --glow-rgb:168,85,247;
+  --glow2-rgb:236,72,153;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--text);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--text);overflow-x:clip;min-height:100vh}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
-<section class="sec" id="features"><div class="wrap reveal">
-<p class="eyebrow">Funktionen</p><h2>Ein Begleiter, der wirklich was macht.</h2><p class="lead">Kein reiner Chatbot: Leon handelt direkt auf deinem Computer – und fragt bei wichtigen Schritten vorher nach.</p>
-<div class="grid">
-<div class="card"><div class="ic">🖥</div><h3>Steuert deinen PC</h3><p>Apps öffnen und schließen, Fenster verwalten, klicken, tippen und scrollen – direkt aus dem Chat.</p></div>
-<div class="card"><div class="ic">🎙</div><h3>Sprechen statt tippen</h3><p>Mikrofon-Button im Chat oder „Hey Leon“ – ganz nebenbei, auch beim Zocken.</p></div>
-<div class="card"><div class="ic">🗂</div><h3>Räumt Dateien auf</h3><p>Sortiert Downloads in Ordner, legt Ordner an und verschiebt Dateien nach deinem Okay.</p></div>
-<div class="card"><div class="ic">🌐</div><h3>Live im Netz</h3><p>Wetter, News, Preise: Leon sucht aktuelle Infos live, statt zu raten.</p></div>
-<div class="card"><div class="ic">⏰</div><h3>Erinnerungen &amp; Routinen</h3><p>„Erinnere mich um 18 Uhr“ oder jeden Abend automatisch den Downloads-Ordner aufräumen.</p></div>
-<div class="card"><div class="ic">🏝</div><h3>Die Insel</h3><p>Schwebt oben auf dem Bildschirm, immer bereit. Datei draufziehen und dazu fragen.</p></div>
-</div></div></section>
+.noise{
+  position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.vignette{
+  position:fixed;inset:0;pointer-events:none;z-index:1;
+  background:radial-gradient(ellipse 85% 85% at 50% 45%,transparent 45%,rgba(0,0,0,.78) 100%);
+}
 
-<section class="sec" id="preise"><div class="wrap reveal">
-<p class="eyebrow">Preise</p><h2>Ein Abo. Klar und fair.</h2><p class="lead">Starte mit 7 Tagen kostenlos testen. Danach Plus für 10 € im Monat.</p>
-<div class="plans">
-<div class="plan"><b>Basic</b><div class="pr">5 €<span> / Monat</span></div><span class="tg">Kommt bald</span></div>
-<div class="plan main"><b>Plus</b><div class="pr">10 €<span> / Monat</span></div><p style="color:var(--mu);font-size:14px;margin-bottom:14px">7 Tage kostenlos · Updates inklusive</p><a class="btn" href="#download" style="width:100%;align-items:center">Jetzt testen</a></div>
-<div class="plan"><b>Pro</b><div class="pr">20 €<span> / Monat</span></div><span class="tg">Kommt bald</span></div>
-</div></div></section>
+/* Topbar */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 28px;
+  background:linear-gradient(180deg,rgba(3,3,4,.88) 0%,rgba(3,3,4,.35) 70%,transparent 100%);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.22em;font-size:13px}
+.brand-mark{
+  width:28px;height:28px;border-radius:8px;display:grid;place-items:center;
+  background:linear-gradient(135deg,rgba(var(--glow-rgb),.28),rgba(var(--glow2-rgb),.22));
+  border:1px solid rgba(var(--glow-rgb),.55);
+  box-shadow:0 0 18px rgba(var(--glow-rgb),.45);
+  transition:all .6s var(--ease);
+}
+.brand-mark svg{width:15px;height:15px}
+.brand span{opacity:.55;font-weight:500}
+.nav-links{display:flex;align-items:center;gap:22px;font-size:13px;color:var(--muted)}
+.nav-links a{transition:color .2s}
+.nav-links a:hover{color:#fff}
+.top-actions{display:flex;align-items:center;gap:10px}
+.lang-toggle{
+  display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;
+  background:rgba(255,255,255,.05);border:1px solid var(--border);font-size:11.5px;font-weight:600;
+}
+.lang-toggle button{padding:5px 9px;border-radius:999px;color:var(--muted);transition:all .2s}
+.lang-toggle button.active{background:rgba(255,255,255,.14);color:#fff}
+.top-dl{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;
+  font-size:12px;font-weight:600;border:1px solid var(--border-hi);
+  background:rgba(255,255,255,.06);transition:all .25s var(--ease);white-space:nowrap;
+}
+.top-dl:hover{background:rgba(var(--glow-rgb),.22);border-color:rgba(var(--glow-rgb),.65);transform:translateY(-1px)}
+.top-dl.win{
+  background:linear-gradient(135deg,rgba(var(--glow-rgb),.28),rgba(var(--glow2-rgb),.22));
+  border-color:rgba(var(--glow-rgb),.55);
+}
 
-<section class="sec" id="download"><div class="wrap reveal">
-<p class="eyebrow">Download</p><h2>Hol dir Leon.</h2><p class="lead">Kostenlos herunterladen und 7 Tage testen.</p>
-<div class="dlbox">
-<div class="os"><h3><svg viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>Windows</h3><p class="meta">Windows 10 und 11 · v4.30.0 · ca. 117 MB</p>
-<a class="btn" href="https://github.com/KilamIP/leon-download/releases/download/v4.30.0/Lionmate-Setup-4.30.0.exe">Für Windows herunterladen</a>
-<details><summary>Installationshinweis</summary><ol><li>Lionmate-Setup-4.30.0.exe öffnen.</li><li>Falls Windows SmartScreen warnt: „Weitere Informationen“ → „Trotzdem ausführen“.</li><li>Leon starten und loslegen.</li></ol></details></div>
-<div class="os"><h3><svg viewBox="0 0 24 24"><path d="M16.4 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.2c.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.9zM14.1 5.8c.6-.8 1.1-1.8.9-2.8-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.7-.9 2.7 1 .1 2-.5 2.6-1.3z"/></svg>Mac</h3><p class="meta">Apple Silicon (M1–M4) · v4.30.0 · ca. 117 MB</p>
-<a class="btn" href="https://github.com/KilamIP/leon-download/releases/download/v4.30.0-mac/Lionmate-4.30.0-mac-arm64.dmg">Für Mac herunterladen</a>
-<details><summary>Installationshinweis</summary><ol><li>Lionmate-4.30.0-mac-arm64.dmg öffnen und Lionmate in „Programme“ ziehen.</li><li>Beim ersten Start: Rechtsklick auf Lionmate → „Öffnen“ → „Öffnen“ bestätigen.</li><li>Alternativ: Systemeinstellungen → Datenschutz &amp; Sicherheit → „Dennoch öffnen“.</li></ol></details></div>
-</div></div></section>
-</main>
-<footer><div class="wrap">© 2026 Lionmate · Leon – dein KI-Begleiter</div></footer>
+/* ====== FULLSCREEN 3D COLA STAGE ====== */
+.stage-track{position:relative;height:320vh;z-index:5}
+.stage-sticky{
+  position:sticky;top:0;height:100vh;min-height:700px;max-height:1080px;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:66px 20px 22px;overflow:hidden;
+}
+
+.cola-glow{
+  position:absolute;inset:-10% -15% -20% -15%;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 52% 44% at 50% 94%, rgba(var(--glow-rgb),.62) 0%, rgba(var(--glow2-rgb),.28) 38%, transparent 72%),
+    radial-gradient(ellipse 36% 32% at 50% 46%, rgba(var(--glow-rgb),.26) 0%, transparent 70%);
+  filter:blur(28px);
+  transition:background .7s var(--ease);
+}
+.floor-glow{
+  position:absolute;left:50%;top:58%;transform:translateX(-50%);
+  width:min(760px,92vw);height:120px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse at center,rgba(var(--glow-rgb),.38) 0%,rgba(var(--glow2-rgb),.14) 45%,transparent 72%);
+  filter:blur(24px);
+  transition:background .7s var(--ease);
+}
+
+/* 3D Scene Container */
+.scene-wrap{
+  position:relative;z-index:4;width:100%;max-width:1180px;
+  flex:1 1 auto;display:flex;align-items:center;justify-content:center;
+  perspective:1500px;min-height:330px;
+}
+
+/* Surrounding 3D Carousel Arc */
+.carousel-ring{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  transform-style:preserve-3d;pointer-events:none;
+}
+.arc-card{
+  position:absolute;width:210px;height:270px;border-radius:22px;padding:16px;
+  background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(12,12,18,.92));
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 24px 60px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.14);
+  display:flex;flex-direction:column;justify-content:space-between;
+  transition:transform .85s var(--ease),opacity .7s var(--ease),filter .7s var(--ease),border-color .5s;
+  pointer-events:auto;cursor:pointer;backface-visibility:hidden;
+  overflow:hidden;
+}
+.arc-card::before{
+  content:"";position:absolute;inset:0;opacity:.35;pointer-events:none;
+  background:radial-gradient(circle at 50% 0%,var(--card-c),transparent 68%);
+}
+.arc-card:hover{border-color:rgba(255,255,255,.35)}
+.arc-card .ac-top{display:flex;align-items:center;justify-content:space-between;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.arc-card .ac-dot{width:8px;height:8px;border-radius:50%;background:var(--card-c);box-shadow:0 0 12px var(--card-c)}
+.arc-card .ac-icon{
+  width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:21px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);margin:14px 0 10px;
+}
+.arc-card .ac-title{font-size:16px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px}
+.arc-card .ac-desc{font-size:11.5px;line-height:1.45;color:var(--muted)}
+.arc-card .ac-pill{
+  margin-top:auto;align-self:flex-start;font-size:10.5px;font-weight:600;padding:5px 10px;border-radius:999px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#fff;
+}
+
+/* ====== CENTRAL 3D OPENING LAPTOP ====== */
+.laptop-rig{
+  position:relative;z-index:10;
+  width:min(610px,86vw);
+  transform-style:preserve-3d;
+  transition:transform .25s ease-out;
+  will-change:transform;
+}
+.laptop-3d{
+  position:relative;width:100%;
+  transform-style:preserve-3d;
+  padding-bottom:14px;
+}
+.laptop-lid-pivot{
+  position:relative;width:100%;aspect-ratio:16/10;
+  transform-origin:bottom center;
+  transform-style:preserve-3d;
+  transform:rotateX(-86deg);
+  transition:transform 1.15s cubic-bezier(.19,1,.22,1);
+}
+.laptop-rig.is-open .laptop-lid-pivot{transform:rotateX(0deg)}
+
+.laptop-lid-back{
+  position:absolute;inset:0;border-radius:16px 16px 6px 6px;
+  background:linear-gradient(145deg,#2a2b34 0%,#15161c 48%,#0d0e13 100%);
+  border:1px solid rgba(255,255,255,.16);
+  transform:rotateX(180deg) translateZ(4px);
+  backface-visibility:hidden;
+  display:grid;place-items:center;
+  box-shadow:inset 0 0 30px rgba(0,0,0,.6);
+}
+.lid-back-logo{
+  display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.85;
+  transform:rotate(180deg);
+}
+.lid-back-logo .emblem{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  background:rgba(var(--glow-rgb),.18);border:1px solid rgba(var(--glow-rgb),.55);
+  box-shadow:0 0 28px rgba(var(--glow-rgb),.55);
+}
+.lid-back-logo span{font-size:11px;letter-spacing:.28em;font-weight:700;color:rgba(255,255,255,.65)}
+
+.laptop-screen-frame{
+  position:absolute;inset:0;border-radius:16px 16px 6px 6px;
+  background:linear-gradient(180deg,#1d1e26 0%,#0b0c10 100%);
+  padding:9px 9px 11px;
+  border:1.5px solid rgba(255,255,255,.18);
+  box-shadow:
+    0 24px 70px rgba(0,0,0,.85),
+    0 0 55px rgba(var(--glow-rgb),.28),
+    inset 0 1px 0 rgba(255,255,255,.22);
+  backface-visibility:hidden;
+  display:flex;flex-direction:column;
+  transition:box-shadow .7s var(--ease);
+}
+.webcam-dot{
+  position:absolute;top:4px;left:50%;transform:translateX(-50%);
+  width:4px;height:4px;border-radius:50%;background:#2b2d38;
+}
+
+.laptop-screen{
+  position:relative;flex:1;border-radius:9px;overflow:hidden;
+  background:
+    radial-gradient(ellipse 85% 65% at 50% 0%,rgba(var(--glow-rgb),.26),transparent 65%),
+    linear-gradient(180deg,#0c0d14 0%,#07070b 100%);
+  border:1px solid rgba(255,255,255,.08);
+  display:flex;flex-direction:column;justify-content:space-between;
+  opacity:.15;filter:brightness(.35);
+  transition:opacity .7s .35s var(--ease),filter .8s .35s var(--ease),background .7s var(--ease);
+}
+.laptop-rig.is-open .laptop-screen{opacity:1;filter:brightness(1)}
+.laptop-screen::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(120deg,rgba(255,255,255,.07) 0%,transparent 36%,transparent 75%,rgba(255,255,255,.025) 100%);
+}
+
+.laptop-base-wrap{position:relative;width:110%;left:-5%;height:24px;transform-style:preserve-3d}
+.laptop-hinge{
+  position:absolute;top:-3px;left:18%;right:18%;height:6px;border-radius:4px;
+  background:linear-gradient(180deg,#3a3c48,#14151b);
+  box-shadow:0 2px 6px rgba(0,0,0,.8);
+}
+.laptop-deck{
+  position:relative;width:100%;height:19px;margin-top:1px;
+  background:linear-gradient(180deg,#323440 0%,#1f2028 48%,#121318 100%);
+  border-radius:3px 3px 14px 14px;
+  border-top:1px solid rgba(255,255,255,.22);
+  border-bottom:2px solid #090a0e;
+  box-shadow:0 18px 40px rgba(0,0,0,.85),0 0 36px rgba(var(--glow-rgb),.24);
+  display:flex;align-items:center;justify-content:center;
+}
+.laptop-notch{
+  width:74px;height:5px;border-radius:0 0 5px 5px;
+  background:#0c0d12;position:absolute;top:0;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.9);
+}
+.laptop-keys-hint{
+  width:72%;height:4px;border-radius:2px;margin-top:4px;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 14px,transparent 14px 18px);
+  opacity:.55;
+}
+.laptop-reflection{
+  width:96%;height:24px;margin:4px auto 0;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(var(--glow-rgb),.32) 0%,rgba(0,0,0,0) 70%);
+  filter:blur(10px);pointer-events:none;
+  transition:background .7s var(--ease);
+}
+
+/* ====== INSIDE LAPTOP SCREEN: INTERACTIVE LEON OS ====== */
+.os-top{
+  position:relative;z-index:6;display:flex;align-items:center;justify-content:space-between;
+  padding:7px 12px 4px;font-size:10px;color:rgba(255,255,255,.65);
+}
+.os-dots{display:flex;gap:5px}
+.os-dots i{width:7px;height:7px;border-radius:50%;display:block;opacity:.85}
+.os-dots i:nth-child(1){background:#ff5f57}
+.os-dots i:nth-child(2){background:#febc2e}
+.os-dots i:nth-child(3){background:#28c840}
+
+.dyn-island{
+  position:absolute;top:5px;left:50%;transform:translateX(-50%);z-index:12;
+  display:flex;align-items:center;gap:7px;
+  padding:4px 12px;border-radius:999px;
+  background:#050507;border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 6px 20px rgba(0,0,0,.7),0 0 16px rgba(var(--glow-rgb),.32);
+  font-size:10px;font-weight:600;color:#fff;cursor:pointer;
+  transition:all .35s var(--ease);white-space:nowrap;
+}
+.dyn-island:hover{border-color:rgba(var(--glow-rgb),.7);transform:translateX(-50%) scale(1.03)}
+.dyn-island.expanded{padding:6px 15px;border-color:rgba(var(--glow-rgb),.85);box-shadow:0 8px 26px rgba(0,0,0,.85),0 0 24px rgba(var(--glow-rgb),.5)}
+.di-pulse{
+  width:7px;height:7px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 10px var(--accent);
+  animation:pulseDot 1.8s infinite;
+}
+@keyframes pulseDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.65}}
+.di-waves{display:none;align-items:center;gap:2px;height:10px}
+.dyn-island.listening .di-waves{display:flex}
+.di-waves span{width:2px;height:4px;border-radius:2px;background:var(--accent);animation:waveBar .6s infinite ease-in-out}
+.di-waves span:nth-child(2){animation-delay:.12s}
+.di-waves span:nth-child(3){animation-delay:.24s}
+.di-waves span:nth-child(4){animation-delay:.36s}
+@keyframes waveBar{0%,100%{height:3px}50%{height:11px}}
+
+.os-body{
+  position:relative;z-index:4;flex:1;display:grid;grid-template-columns:1.18fr .82fr;gap:8px;
+  padding:8px 11px 6px;min-height:0;overflow:hidden;
+}
+
+.leon-panel{
+  background:rgba(14,15,22,.84);border:1px solid rgba(255,255,255,.1);border-radius:10px;
+  display:flex;flex-direction:column;overflow:hidden;min-height:0;
+}
+.leon-panel-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:6px 9px;border-bottom:1px solid rgba(255,255,255,.07);font-size:10px;font-weight:700;
+}
+.leon-badge{
+  font-size:9px;padding:2px 6px;border-radius:999px;
+  background:rgba(var(--glow-rgb),.2);color:#fff;border:1px solid rgba(var(--glow-rgb),.45);
+}
+.chat-log{
+  flex:1;padding:7px 8px;display:flex;flex-direction:column;gap:5px;
+  overflow-y:auto;scrollbar-width:none;min-height:0;
+}
+.chat-log::-webkit-scrollbar{display:none}
+.msg{
+  max-width:92%;padding:5px 8px;border-radius:8px;font-size:10.5px;line-height:1.35;
+  animation:msgPop .28s var(--ease);
+}
+@keyframes msgPop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.msg.user{align-self:flex-end;background:rgba(var(--glow-rgb),.28);border:1px solid rgba(var(--glow-rgb),.45);color:#fff}
+.msg.bot{align-self:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);color:#e7e9f3}
+.msg.bot b{color:#fff}
+
+.cmd-chips{
+  display:flex;flex-wrap:wrap;gap:4px;padding:5px 7px 4px;
+  border-top:1px solid rgba(255,255,255,.06);background:rgba(0,0,0,.22);
+}
+.cmd-chip{
+  font-size:9.5px;font-weight:600;padding:3.5px 7px;border-radius:999px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#e5e7f2;
+  transition:all .2s;white-space:nowrap;
+}
+.cmd-chip:hover{background:rgba(var(--glow-rgb),.32);border-color:rgba(var(--glow-rgb),.7);color:#fff}
+
+.chat-input-row{
+  display:flex;align-items:center;gap:5px;padding:5px 7px 6px;
+  background:rgba(0,0,0,.35);border-top:1px solid rgba(255,255,255,.07);
+}
+.chat-input-row input{
+  flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.11);
+  border-radius:7px;padding:4px 8px;color:#fff;font-size:10px;outline:none;
+}
+.chat-input-row input:focus{border-color:rgba(var(--glow-rgb),.75)}
+.mic-btn,.send-btn{
+  height:24px;padding:0 8px;border-radius:7px;font-size:9.5px;font-weight:700;
+  display:inline-flex;align-items:center;gap:4px;transition:all .2s;white-space:nowrap;
+}
+.mic-btn{background:rgba(var(--glow-rgb),.22);border:1px solid rgba(var(--glow-rgb),.55);color:#fff}
+.mic-btn.active{background:var(--accent);box-shadow:0 0 14px rgba(var(--glow-rgb),.8)}
+.send-btn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:#fff}
+.send-btn:hover{background:rgba(255,255,255,.2)}
+
+.desktop-apps{display:flex;flex-direction:column;gap:7px;min-height:0;position:relative}
+.mini-win{
+  background:rgba(16,17,25,.88);border:1px solid rgba(255,255,255,.1);border-radius:9px;
+  padding:7px 8px;font-size:9.5px;transition:all .45s var(--ease);overflow:hidden;
+}
+.mini-win-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;font-weight:700;color:#fff}
+.mini-win-status{font-size:8.5px;padding:1.5px 6px;border-radius:999px;background:rgba(40,200,64,.18);color:#6ee7b7}
+.mini-win.closed{opacity:.38;transform:scale(.94);border-style:dashed}
+.mini-win.closed .mini-win-status{background:rgba(239,68,68,.2);color:#fca5a5}
+.discord-row{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:9px}
+.discord-avatar{width:16px;height:16px;border-radius:50%;background:#5865F2;display:grid;place-items:center;font-size:9px;color:#fff;font-weight:800}
+
+.dl-files{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.dl-item{
+  padding:3.5px 5px;border-radius:5px;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.07);font-size:8.5px;color:#cfd4e6;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transition:all .35s var(--ease);
+}
+.dl-item.folder{background:rgba(var(--glow-rgb),.18);border-color:rgba(var(--glow-rgb),.45);color:#fff;font-weight:600}
+
+.weather-card{
+  display:none;background:linear-gradient(135deg,rgba(6,182,212,.22),rgba(59,130,246,.16));
+  border:1px solid rgba(56,189,248,.45);border-radius:9px;padding:7px 8px;
+  animation:msgPop .3s var(--ease);
+}
+.weather-card.show{display:block}
+.weather-top{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:11px}
+.weather-sub{font-size:8.5px;color:#bae6fd;margin-top:2px}
+
+.os-toast{
+  position:absolute;top:30px;right:10px;z-index:20;
+  background:rgba(15,16,24,.95);border:1px solid rgba(var(--glow-rgb),.65);
+  box-shadow:0 10px 28px rgba(0,0,0,.8),0 0 18px rgba(var(--glow-rgb),.35);
+  border-radius:9px;padding:7px 10px;font-size:9.5px;max-width:210px;
+  opacity:0;transform:translateY(-8px) scale(.96);pointer-events:none;
+  transition:all .35s var(--ease);
+}
+.os-toast.show{opacity:1;transform:none}
+.os-toast strong{display:block;font-size:10px;color:#fff;margin-bottom:2px}
+.os-toast span{color:var(--muted)}
+
+/* ====== COLA HERO TYPOGRAPHY & CONTROLS ====== */
+.hero-meta{
+  position:relative;z-index:6;width:100%;max-width:960px;
+  display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;
+}
+.hero-kicker{
+  font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;
+  color:rgba(255,255,255,.68);
+}
+.hero-title{
+  font-family:'Space Grotesk','Inter',sans-serif;
+  font-size:clamp(2.5rem,7.2vw,5.4rem);
+  font-weight:900;line-height:.94;letter-spacing:-.02em;text-transform:uppercase;
+  background:linear-gradient(180deg,#ffffff 0%,#f0f2f8 46%,#9ca3b8 53%,#ffffff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 28px rgba(var(--glow-rgb),.45));
+  transition:filter .6s var(--ease);
+}
+.hero-sub{font-size:clamp(13px,1.5vw,15px);color:rgba(255,255,255,.78);max-width:560px}
+
+.stage-controls{
+  display:flex;align-items:center;gap:14px;margin-top:4px;flex-wrap:wrap;justify-content:center;
+}
+.progress-rail{width:110px;height:2px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden}
+.progress-fill{
+  height:100%;width:25%;border-radius:99px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  box-shadow:0 0 12px var(--accent);
+  transition:width .55s var(--ease),background .55s var(--ease);
+}
+.dot-nav{display:flex;align-items:center;gap:6px}
+.dot-btn{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.26);transition:all .35s var(--ease)}
+.dot-btn.active{width:24px;background:#fff;box-shadow:0 0 12px rgba(var(--glow-rgb),.8)}
+.slide-counter{font-size:11px;font-weight:700;letter-spacing:.14em;color:rgba(255,255,255,.65);font-variant-numeric:tabular-nums}
+.ctrl-pill{
+  padding:5px 11px;border-radius:999px;font-size:11px;font-weight:600;
+  background:rgba(255,255,255,.06);border:1px solid var(--border);color:rgba(255,255,255,.82);
+  transition:all .2s;
+}
+.ctrl-pill:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28);color:#fff}
+
+.hero-ctas{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px;flex-wrap:wrap}
+.btn-glow{
+  display:inline-flex;align-items:center;gap:10px;padding:12px 24px;border-radius:999px;
+  font-size:13.5px;font-weight:800;letter-spacing:.03em;color:#fff;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:0 0 32px rgba(var(--glow-rgb),.55),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:all .35s var(--ease);
+}
+.btn-glow:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 0 44px rgba(var(--glow-rgb),.78)}
+.btn-glow small,.btn-glass small{display:block;font-size:10.5px;font-weight:600;opacity:.85;letter-spacing:0}
+.btn-glass{
+  display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;
+  font-size:13.5px;font-weight:700;color:#fff;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);
+  backdrop-filter:blur(10px);transition:all .3s var(--ease);
+}
+.btn-glass:hover{background:rgba(255,255,255,.12);border-color:rgba(var(--glow-rgb),.65);transform:translateY(-2px)}
+.scroll-hint{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.42);margin-top:2px}
+
+/* ====== LOWER SECTIONS ====== */
+.section{position:relative;z-index:6;max-width:1080px;margin:0 auto;padding:86px 24px}
+.sec-eyebrow{font-size:11px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);text-align:center;margin-bottom:10px}
+.sec-title{font-family:'Space Grotesk','Inter',sans-serif;font-size:clamp(1.9rem,4vw,3rem);font-weight:800;text-align:center;letter-spacing:-.02em;margin-bottom:12px}
+.sec-sub{text-align:center;color:var(--muted);max-width:560px;margin:0 auto 44px;font-size:15px;line-height:1.55}
+
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.feat-card{
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(10,10,14,.92));
+  border:1px solid var(--border);border-radius:20px;padding:22px;
+  transition:all .35s var(--ease);position:relative;overflow:hidden;
+}
+.feat-card:hover{border-color:rgba(var(--glow-rgb),.55);transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.feat-ico{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;
+  background:rgba(var(--glow-rgb),.14);border:1px solid rgba(var(--glow-rgb),.32);margin-bottom:14px;
+}
+.feat-card h3{font-size:16px;font-weight:700;margin-bottom:7px}
+.feat-card p{font-size:13.5px;line-height:1.55;color:var(--muted)}
+
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.price-card{
+  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(8,8,12,.94));
+  border:1px solid var(--border);border-radius:24px;padding:28px 24px;
+  display:flex;flex-direction:column;gap:14px;position:relative;
+}
+.price-card.featured{
+  background:linear-gradient(180deg,rgba(var(--glow-rgb),.16),rgba(10,10,15,.96));
+  border-color:rgba(var(--glow-rgb),.6);
+  box-shadow:0 0 60px rgba(var(--glow-rgb),.22);
+}
+.price-badge{
+  align-self:flex-start;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  padding:4px 10px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;
+}
+.price-val{font-family:'Space Grotesk','Inter',sans-serif;font-size:38px;font-weight:800;letter-spacing:-.02em}
+.price-val span{font-size:14px;font-weight:500;color:var(--muted)}
+.price-list{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:13.5px;color:#d6d9e8;margin:4px 0 auto}
+.price-list li::before{content:"✓ ";color:var(--accent);font-weight:800}
+
+.dl-box{
+  background:
+    radial-gradient(ellipse 70% 80% at 50% 100%,rgba(var(--glow-rgb),.26),transparent 70%),
+    linear-gradient(180deg,rgba(255,255,255,.04),rgba(10,10,15,.96));
+  border:1px solid rgba(var(--glow-rgb),.32);border-radius:28px;
+  padding:44px 32px;text-align:center;
+}
+.install-notes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px;text-align:left}
+.note-card{background:rgba(0,0,0,.38);border:1px solid var(--border);border-radius:16px;padding:18px}
+.note-card h4{font-size:14px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.note-card p{font-size:12.5px;line-height:1.55;color:var(--muted)}
+
+footer{
+  position:relative;z-index:6;border-top:1px solid var(--border);
+  padding:28px 24px;text-align:center;font-size:12.5px;color:var(--muted);
+}
+
+@media (max-width:960px){
+  .feat-grid{grid-template-columns:repeat(2,1fr)}
+  .pricing-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .arc-card{width:160px;height:210px;padding:12px}
+}
+@media (max-width:680px){
+  .topbar{padding:10px 14px}
+  .brand{font-size:11.5px;letter-spacing:.16em}
+  .top-dl span.hide-sm{display:none}
+  .top-dl{padding:6px 10px;font-size:11px}
+  .stage-track{height:auto}
+  .stage-sticky{position:relative;height:auto;min-height:100svh;max-height:none;padding:64px 12px 28px;gap:14px}
+  .scene-wrap{min-height:285px;perspective:1000px}
+  .arc-card{display:none}
+  .laptop-rig{width:96vw;max-width:366px}
+  .laptop-lid-pivot{aspect-ratio:16/12.2}
+  .os-body{grid-template-columns:1fr;padding:6px 7px 5px}
+  .desktop-apps{display:none}
+  .dyn-island{font-size:9px;padding:3px 9px}
+  .cmd-chip{font-size:9px;padding:3px 6px}
+  .hero-title{font-size:clamp(2.1rem,11vw,3.1rem)}
+  .hero-ctas{width:100%;flex-direction:column;gap:9px}
+  .btn-glow,.btn-glass{width:100%;justify-content:center;padding:12px 18px}
+  .feat-grid{grid-template-columns:1fr}
+  .install-notes{grid-template-columns:1fr}
+  .dl-box{padding:28px 18px}
+  .scroll-hint{display:none}
+}
+</style>
+</head>
+<body>
+<div class="noise" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#top">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+        <path d="M9 8v8h6"></path>
+      </svg>
+    </span>
+    LION<span>MATE</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#top" data-i18n="navStage">3D Stage</a>
+    <a href="#features" data-i18n="navFeatures">Features</a>
+    <a href="#pricing" data-i18n="navPricing">Preise</a>
+    <a href="#download" data-i18n="navDownload">Download</a>
+  </nav>
+  <div class="top-actions">
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" id="lang-de" class="active">DE</button>
+      <button type="button" id="lang-en">EN</button>
+    </div>
+    <a class="top-dl win" href="https://github.com/KilamIP/leon-download/releases/download/v4.30.0/Lionmate-Setup-4.30.0.exe">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 3.5l9-1.3v9.2H2V3.5zm10-1.4L22 .7v10.7H12V2.1zM2 12.6h9v9.2l-9-1.3v-7.9zm10 0h10v10.7l-10-1.4v-9.3z"/></svg> Windows <span class="hide-sm">v4.30.0</span>
+    </a>
+    <a class="top-dl mac" href="https://github.com/KilamIP/leon-download/releases/download/v4.30.0-mac/Lionmate-4.30.0-mac-arm64.dmg">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.05.62-2.71 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.71-1.3z"/></svg> Mac <span class="hide-sm">v4.30.0</span>
+    </a>
+  </div>
+</header>
+
+<section id="top" class="stage-track">
+  <div class="stage-sticky" id="stage-sticky">
+    <div class="cola-glow" aria-hidden="true"></div>
+    <div class="floor-glow" aria-hidden="true"></div>
+
+    <div class="scene-wrap" id="scene-wrap">
+      <div class="carousel-ring" id="carousel-ring">
+        <div class="arc-card" data-idx="0" style="--card-c:#a855f7">
+          <div class="ac-top"><span>MODE 01</span><span class="ac-dot"></span></div>
+          <div>
+            <div class="ac-icon">🖥️</div>
+            <div class="ac-title" data-i18n="m0CardTitle">PC-Steuerung</div>
+            <div class="ac-desc" data-i18n="m0CardDesc">Apps schließen, Fenster ordnen, klicken &amp; Dateien sortieren.</div>
+          </div>
+          <span class="ac-pill" data-i18n="cardTry">Aktivieren →</span>
+        </div>
+
+        <div class="arc-card" data-idx="1" style="--card-c:#06b6d4">
+          <div class="ac-top"><span>MODE 02</span><span class="ac-dot"></span></div>
+          <div>
+            <div class="ac-icon">🎙️</div>
+            <div class="ac-title" data-i18n="m1CardTitle">Hey Leon</div>
+            <div class="ac-desc" data-i18n="m1CardDesc">Einfach sprechen statt tippen — direkt im Chat &amp; per Insel.</div>
+          </div>
+          <span class="ac-pill" data-i18n="cardTry">Aktivieren →</span>
+        </div>
+
+        <div class="arc-card" data-idx="2" style="--card-c:#10b981">
+          <div class="ac-top"><span>MODE 03</span><span class="ac-dot"></span></div>
+          <div>
+            <div class="ac-icon">🌐</div>
+            <div class="ac-title" data-i18n="m2CardTitle">Routinen &amp; Web</div>
+            <div class="ac-desc" data-i18n="m2CardDesc">Live im Netz suchen, Erinnerungen &amp; tägliche Auto-Aufgaben.</div>
+          </div>
+          <span class="ac-pill" data-i18n="cardTry">Aktivieren →</span>
+        </div>
+
+        <div class="arc-card" data-idx="3" style="--card-c:#f97316">
+          <div class="ac-top"><span>MODE 04</span><span class="ac-dot"></span></div>
+          <div>
+            <div class="ac-icon">⚡</div>
+            <div class="ac-title" data-i18n="m3CardTitle">Gaming &amp; Alltag</div>
+            <div class="ac-desc" data-i18n="m3CardDesc">Schwebende Dynamic Island, schnelle Tipps &amp; 1-Klick-Start.</div>
+          </div>
+          <span class="ac-pill" data-i18n="cardTry">Aktivieren →</span>
+        </div>
+      </div>
+
+      <div class="laptop-rig" id="laptop-rig">
+        <div class="laptop-3d">
+          <div class="laptop-lid-pivot" id="laptop-lid">
+            <div class="laptop-lid-back">
+              <div class="lid-back-logo">
+                <div class="emblem">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+                    <path d="M9 8v8h6"></path>
+                  </svg>
+                </div>
+                <span>LIONMATE</span>
+              </div>
+            </div>
+
+            <div class="laptop-screen-frame">
+              <div class="webcam-dot"></div>
+              <div class="laptop-screen" id="laptop-screen">
+                <div class="os-top">
+                  <div class="os-dots"><i></i><i></i><i></i></div>
+                  <button type="button" class="dyn-island" id="dyn-island" title="Dynamic Island">
+                    <span class="di-pulse"></span>
+                    <div class="di-waves" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                    <span id="di-text">Leon bereit · Hey Leon</span>
+                  </button>
+                  <span id="os-clock">22:10</span>
+                </div>
+
+                <div class="os-toast" id="os-toast">
+                  <strong id="toast-title">⏰ Erinnerung gesetzt</strong>
+                  <span id="toast-body">18:00 Uhr — Leon erinnert dich rechtzeitig.</span>
+                </div>
+
+                <div class="os-body">
+                  <div class="leon-panel">
+                    <div class="leon-panel-head">
+                      <span>⚡ Leon Chat</span>
+                      <span class="leon-badge" id="mode-badge">PC-Steuerung</span>
+                    </div>
+                    <div class="chat-log" id="chat-log"></div>
+                    <div class="cmd-chips" id="cmd-chips">
+                      <button type="button" class="cmd-chip" data-cmd="discord" data-i18n="cmdDiscord">Mach Discord zu</button>
+                      <button type="button" class="cmd-chip" data-cmd="downloads" data-i18n="cmdDownloads">Sortier Downloads</button>
+                      <button type="button" class="cmd-chip" data-cmd="weather" data-i18n="cmdWeather">Wie wird das Wetter?</button>
+                      <button type="button" class="cmd-chip" data-cmd="remind" data-i18n="cmdRemind">Erinnere mich um 18 Uhr</button>
+                    </div>
+                    <form class="chat-input-row" id="chat-form">
+                      <input type="text" id="chat-input" autocomplete="off" placeholder="Frag Leon oder gib einen Befehl ein...">
+                      <button type="button" class="mic-btn" id="mic-btn">🎙️ Hey Leon</button>
+                      <button type="submit" class="send-btn">↵</button>
+                    </form>
+                  </div>
+
+                  <div class="desktop-apps">
+                    <div class="mini-win" id="win-discord">
+                      <div class="mini-win-head">
+                        <span>Discord</span>
+                        <span class="mini-win-status" id="discord-status">Aktiv</span>
+                      </div>
+                      <div class="discord-row">
+                        <span class="discord-avatar">D</span>
+                        <span id="discord-sub">#gaming-voice · 3 online</span>
+                      </div>
+                    </div>
+
+                    <div class="mini-win" id="win-downloads">
+                      <div class="mini-win-head">
+                        <span>Downloads</span>
+                        <span class="mini-win-status" id="dl-status">4 Dateien</span>
+                      </div>
+                      <div class="dl-files" id="dl-files">
+                        <div class="dl-item">📄 mathe.pdf</div>
+                        <div class="dl-item">🖼️ foto_01.png</div>
+                        <div class="dl-item">📦 setup.exe</div>
+                        <div class="dl-item">🎵 mix.mp3</div>
+                      </div>
+                    </div>
+
+                    <div class="weather-card" id="weather-card">
+                      <div class="weather-top"><span>🌤️ Berlin · 6 °C</span><span>Live Web</span></div>
+                      <div class="weather-sub" id="weather-sub">Leicht bewölkt · Morgen trocken, bis 8 °C</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="laptop-base-wrap">
+            <div class="laptop-hinge"></div>
+            <div class="laptop-deck">
+              <div class="laptop-notch"></div>
+              <div class="laptop-keys-hint"></div>
+            </div>
+          </div>
+          <div class="laptop-reflection"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-meta">
+      <div class="hero-kicker" data-i18n="heroKicker">DEIN KI-BEGLEITER · v4.30.0</div>
+      <h1 class="hero-title" id="hero-title">PC-STEUERUNG</h1>
+      <p class="hero-sub" id="hero-sub">Steuere Apps, Fenster und Dateien direkt aus dem Chat — Leon klickt, tippt und räumt für dich auf.</p>
+
+      <div class="stage-controls">
+        <button type="button" class="ctrl-pill" id="prev-btn" aria-label="Previous">←</button>
+        <div class="progress-rail"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="dot-nav" id="dot-nav">
+          <button type="button" class="dot-btn active" data-idx="0" aria-label="Mode 1"></button>
+          <button type="button" class="dot-btn" data-idx="1" aria-label="Mode 2"></button>
+          <button type="button" class="dot-btn" data-idx="2" aria-label="Mode 3"></button>
+          <button type="button" class="dot-btn" data-idx="3" aria-label="Mode 4"></button>
+        </div>
+        <span class="slide-counter" id="slide-counter">01 / 04</span>
+        <button type="button" class="ctrl-pill" id="next-btn" aria-label="Next">→</button>
+        <button type="button" class="ctrl-pill" id="lid-toggle" data-i18n="lidClose">Laptop zuklappen</button>
+      </div>
+
+      <div class="hero-ctas">
+        <a class="btn-glow" href="https://github.com/KilamIP/leon-download/releases/download/v4.30.0/Lionmate-Setup-4.30.0.exe">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 3.5l9-1.3v9.2H2V3.5zm10-1.4L22 .7v10.7H12V2.1zM2 12.6h9v9.2l-9-1.3v-7.9zm10 0h10v10.7l-10-1.4v-9.3z"/></svg>
+          <span>
+            <strong data-i18n="dlWin">Für Windows herunterladen</strong>
+            <small>v4.30.0 · 117 MB · Windows 10 &amp; 11</small>
+          </span>
+        </a>
+        <a class="btn-glass" href="https://github.com/KilamIP/leon-download/releases/download/v4.30.0-mac/Lionmate-4.30.0-mac-arm64.dmg">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.05.62-2.71 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.71-1.3z"/></svg>
+          <span>
+            <strong data-i18n="dlMac">Für Mac herunterladen</strong>
+            <small>v4.30.0 · Apple Silicon · 117 MB</small>
+          </span>
+        </a>
+      </div>
+      <div class="scroll-hint" data-i18n="scrollHint">SCROLLEN ZUM WECHSELN</div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="section">
+  <div class="sec-eyebrow" data-i18n="featEyebrow">NEU IN v4.30.0</div>
+  <h2 class="sec-title" data-i18n="featTitle">Ein Assistent, der wirklich anpackt.</h2>
+  <p class="sec-sub" data-i18n="featSub">Kein langweiliges Chat-Fenster — Lionmate sieht deinen Bildschirm, hört auf „Hey Leon“ und erledigt Aufgaben direkt auf deinem PC.</p>
+
+  <div class="feat-grid">
+    <article class="feat-card">
+      <div class="feat-ico">🖥️</div>
+      <h3 data-i18n="f1T">PC-Steuerung im Chat</h3>
+      <p data-i18n="f1D">Apps öffnen &amp; schließen, Fenster ordnen, klicken, tippen und Ordner sortieren — bei wichtigen Schritten fragt Leon kurz nach.</p>
+    </article>
+    <article class="feat-card">
+      <div class="feat-ico">🎙️</div>
+      <h3 data-i18n="f2T">Sprache &amp; „Hey Leon“</h3>
+      <p data-i18n="f2D">Mikrofon-Button direkt im Chat plus optionaler „Hey Leon“-Zuruf, damit du beim Zocken oder Lernen die Hände frei hast.</p>
+    </article>
+    <article class="feat-card">
+      <div class="feat-ico">🌐</div>
+      <h3 data-i18n="f3T">Live-Web-Suche</h3>
+      <p data-i18n="f3D">Wetter, News, Preise oder Fakten: Leon sucht in Echtzeit im Internet statt zu raten und liefert dir sofort die Antwort.</p>
+    </article>
+    <article class="feat-card">
+      <div class="feat-ico">⏰</div>
+      <h3 data-i18n="f4T">Erinnerungen &amp; Routinen</h3>
+      <p data-i18n="f4D">Sag „Erinnere mich um 18 Uhr“ oder lass jeden Abend automatisch deinen Downloads-Ordner aufräumen.</p>
+    </article>
+  </div>
+</section>
+
+<section id="pricing" class="section">
+  <div class="sec-eyebrow" data-i18n="priceEyebrow">ABO &amp; TESTPHASE</div>
+  <h2 class="sec-title" data-i18n="priceTitle">Klar, fair, 7 Tage kostenlos testen.</h2>
+  <p class="sec-sub" data-i18n="priceSub">Starte ohne Risiko und erlebe die komplette PC-Steuerung, Dynamic Island und Sprachbefehle auf deinem Gerät.</p>
+
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div style="font-weight:700;color:var(--muted)">Basic</div>
+      <div class="price-val">5 € <span data-i18n="perMonth">/ Monat</span></div>
+      <ul class="price-list">
+        <li data-i18n="pBasic1">Chat &amp; schnelle Alltagshilfe</li>
+        <li data-i18n="pBasic2">Erinnerungen &amp; Notizen</li>
+        <li data-i18n="pBasic3">Windows &amp; Mac inklusive</li>
+      </ul>
+    </div>
+
+    <div class="price-card featured">
+      <span class="price-badge" data-i18n="pBadge">7 Tage kostenlos</span>
+      <div style="font-weight:800">Plus</div>
+      <div class="price-val">10 € <span data-i18n="perMonth">/ Monat</span></div>
+      <ul class="price-list">
+        <li data-i18n="pPlus1">Komplette PC-Steuerung &amp; Dynamic Island</li>
+        <li data-i18n="pPlus2">„Hey Leon“ Sprachsteuerung &amp; Live-Web-Suche</li>
+        <li data-i18n="pPlus3">Automatische Routinen &amp; alle Updates</li>
+      </ul>
+      <a class="btn-glow" style="justify-content:center;margin-top:8px" href="#download" data-i18n="pCta">Jetzt kostenlos testen</a>
+    </div>
+
+    <div class="price-card">
+      <div style="font-weight:700;color:var(--muted)">Pro</div>
+      <div class="price-val">20 € <span data-i18n="perMonth">/ Monat</span></div>
+      <ul class="price-list">
+        <li data-i18n="pPro1">Alles aus Plus mit maximalem Limit</li>
+        <li data-i18n="pPro2">Priorisierte Antworten &amp; Power-Modelle</li>
+        <li data-i18n="pPro3">Früher Zugang zu neuen Features</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="download" class="section">
+  <div class="dl-box">
+    <div class="sec-eyebrow" data-i18n="dlEyebrow">DIREKT STARTEN</div>
+    <h2 class="sec-title" data-i18n="dlTitle">Bereit für Lionmate v4.30.0?</h2>
+    <p class="sec-sub" style="margin-bottom:26px" data-i18n="dlSub">In unter einer Minute installiert — inklusive kurzem 3-Schritte-Erststart direkt in der App.</p>
+
+    <div class="hero-ctas">
+      <a class="btn-glow" href="https://github.com/KilamIP/leon-download/releases/download/v4.30.0/Lionmate-Setup-4.30.0.exe">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 3.5l9-1.3v9.2H2V3.5zm10-1.4L22 .7v10.7H12V2.1zM2 12.6h9v9.2l-9-1.3v-7.9zm10 0h10v10.7l-10-1.4v-9.3z"/></svg>
+        <span>
+          <strong data-i18n="dlWin">Für Windows herunterladen</strong>
+          <small>Lionmate-Setup-4.30.0.exe · ca. 117 MB</small>
+        </span>
+      </a>
+      <a class="btn-glass" href="https://github.com/KilamIP/leon-download/releases/download/v4.30.0-mac/Lionmate-4.30.0-mac-arm64.dmg">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.05.62-2.71 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.71-1.3z"/></svg>
+        <span>
+          <strong data-i18n="dlMac">Für Mac herunterladen</strong>
+          <small>Lionmate-4.30.0-mac-arm64.dmg · Apple Silicon · ca. 117 MB</small>
+        </span>
+      </a>
+    </div>
+
+    <div class="install-notes">
+      <div class="note-card">
+        <h4><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 3.5l9-1.3v9.2H2V3.5zm10-1.4L22 .7v10.7H12V2.1zM2 12.6h9v9.2l-9-1.3v-7.9zm10 0h10v10.7l-10-1.4v-9.3z"/></svg> <span data-i18n="winNoteTitle">Kurzer Hinweis für Windows</span></h4>
+        <p data-i18n="winNoteBody">Datei öffnen und installieren. Falls Windows SmartScreen kurz fragt, einfach auf „Weitere Informationen“ → „Trotzdem ausführen“ klicken.</p>
+      </div>
+      <div class="note-card">
+        <h4><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.05.62-2.71 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.71-1.3z"/></svg> <span data-i18n="macNoteTitle">Kurzer Hinweis für Mac (Apple Silicon)</span></h4>
+        <p data-i18n="macNoteBody">.dmg öffnen und Lionmate in den Programme-Ordner ziehen. Beim ersten Start ggf. Rechtsklick → „Öffnen“ wählen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Lionmate · Version 4.30.0 · Windows &amp; Mac
+</footer>
+
 <script>
-(()=>{const $=s=>document.querySelector(s),lap=$('#lap'),chat=$('#chat'),isl=$('#isl'),islTxt=$('#islTxt');
-const open=()=>{lap.classList.remove('open');setTimeout(()=>lap.classList.add('open'),60)};
-setTimeout(()=>lap.classList.add('open'),500);
-$('#again').onclick=open;$('#hinge').onclick=()=>lap.classList.toggle('open');
-if(matchMedia('(hover:hover)').matches){const st=$('.stage');st.addEventListener('mousemove',e=>{const r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;lap.style.transform='rotateX('+(8-y*8)+'deg) rotateY('+(x*12)+'deg)'});st.addEventListener('mouseleave',()=>lap.style.transform='')}
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const add=(h,c)=>{const d=document.createElement('div');d.className='m '+c;d.innerHTML=h;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d};
-const think=async(t,ms=900)=>{const d=add(t?t+' <span class="dots"><i></i><i></i><i></i></span>':'<span class="dots"><i></i><i></i><i></i></span>','s');await wait(ms);d.remove()};
-const files=[['urlaub.jpg','img'],['Rechnung.pdf','pdf'],['beat_v3.mp3','mus'],['screenshot.png','img'],['Mathe.pdf','pdf'],['mix_final.wav','mus'],['meme.jpg','img']];
-const fbox=$('#files');let fel=[];
-function scatter(){fel.forEach(e=>e.remove());fel=files.map(([n,k],i)=>{const e=document.createElement('div');e.className='fi '+k;e.textContent=n;e.dataset.k=k;e.style.left=(5+((i*37)%62))+'%';e.style.top=(4+((i*23)%48))+'%';e.style.transform='rotate('+((i%3-1)*6)+'deg)';fbox.appendChild(e);return e});fbox.querySelectorAll('.fold').forEach(f=>f.classList.remove('on'))}
-scatter();
-const acts={
-discord:async()=>{const w=$('#wDis');if(w.style.display==='none'){await think('',600);add('Discord ist schon zu 😉','a');return}
-await think('Schließe Discord');w.classList.add('closing');$('#tkD').classList.add('gone');await wait(600);w.style.display='none';add('✓ Discord ist geschlossen.','a')},
-downloads:async()=>{await think('Sortiere Downloads',800);fbox.querySelectorAll('.fold').forEach(f=>f.classList.add('on'));await wait(300);const pos={img:2,pdf:35,mus:68},cnt={img:0,pdf:0,mus:0};
-fel.forEach((e,i)=>setTimeout(()=>{const k=e.dataset.k;e.style.left=(pos[k]+1)+'%';e.style.top=(50+cnt[k]++*11)+'%';e.style.transform='scale(.8)'},i*140));await wait(1400);add('✓ 7 Dateien sortiert: 3 Bilder, 2 PDFs, 2 Musik.','a')},
-weather:async()=>{await think('🌐 Suche im Internet',1300);add('<div class="wx"><small>Berlin · heute</small><b>3° ☁️</b>bewölkt, später leichter Regen<br><small>Max 5° · Min 0° · Wind 14 km/h</small></div>','a');add('Nimm lieber eine Jacke mit 🧥','a')},
-remind:async()=>{await think('',700);add('✓ Erinnerung für heute 18:00 Uhr angelegt.','a');const t=$('#toast');t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3200)}};
-const route=t=>{t=t.toLowerCase();if(/discord|schlie|zu\b/.test(t))return acts.discord;if(/download|sortier|aufr/.test(t))return acts.downloads;if(/wetter|regen|temperatur/.test(t))return acts.weather;if(/erinner|uhr|wecker/.test(t))return acts.remind;return null};
-let busy=false;
-async function run(t){if(busy||!t.trim())return;busy=true;document.querySelectorAll('.chip').forEach(c=>c.disabled=true);add(t.replace(/</g,'&lt;'),'u');const f=route(t);
-if(f)await f();else{await think('',800);add('Das kann ich in der echten App! Probier hier: „Mach Discord zu“, „Sortier meine Downloads“, „Wie wird das Wetter?“ oder „Erinnere mich um 18 Uhr“.','a')}
-busy=false;document.querySelectorAll('.chip').forEach(c=>c.disabled=false)}
-async function mic(){if(busy)return;isl.classList.remove('big');isl.classList.add('listen');islTxt.textContent='Hey Leon…';$('#mic').style.background='var(--ac)';await wait(1700);isl.classList.remove('listen');islTxt.textContent='Leon';$('#mic').style.background='';const opts=['Mach Discord zu','Sortier meine Downloads','Wie wird das Wetter?','Erinnere mich um 18 Uhr'];run(opts[Math.floor(Math.random()*opts.length)])}
-document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>c.hasAttribute('data-mic')?mic():run(c.textContent));
-$('#mic').onclick=mic;
-$('#frm').onsubmit=e=>{e.preventDefault();const q=$('#q');run(q.value);q.value=''};
-isl.onclick=e=>{const q=e.target.closest('[data-q]');if(q&&isl.classList.contains('big')){e.stopPropagation();isl.classList.remove('big');q.dataset.q==='talk'?mic():run(q.dataset.q);return}isl.classList.toggle('big')};
-$('#reset').onclick=()=>{const w=$('#wDis');w.style.display='';w.classList.remove('closing');$('#tkD').classList.remove('gone');scatter();chat.innerHTML='';add('Hey! Ich bin Leon 👋 Klick unten auf einen Befehl oder schreib mir was.','a')};
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+(function() {
+  var MODES = [
+    {
+      accent: '#a855f7', accent2: '#ec4899', rgb: '168,85,247', rgb2: '236,72,153',
+      de: {
+        title: 'PC-STEUERUNG',
+        sub: 'Steuere Apps, Fenster und Dateien direkt aus dem Chat — Leon klickt, tippt und räumt für dich auf.',
+        badge: 'PC-Steuerung',
+        welcome: 'Hey! Sag mir einfach, was ich auf deinem PC erledigen soll — z. B. Discord schließen oder Downloads sortieren.'
+      },
+      en: {
+        title: 'PC CONTROL',
+        sub: 'Control apps, windows and files straight from chat — Leon clicks, types and organizes for you.',
+        badge: 'PC Control',
+        welcome: 'Hey! Just tell me what to do on your PC — like closing Discord or sorting your Downloads folder.'
+      }
+    },
+    {
+      accent: '#06b6d4', accent2: '#3b82f6', rgb: '6,182,212', rgb2: '59,130,246',
+      de: {
+        title: 'HEY LEON',
+        sub: 'Sprich einfach los: Mikrofon-Button oder „Hey Leon“-Zuruf für blitzschnelle Sprachbefehle.',
+        badge: 'Sprache & Insel',
+        welcome: '„Hey Leon“ ist aktiv! Klick unten auf das Mikrofon oder probier direkt einen Befehl aus.'
+      },
+      en: {
+        title: 'HEY LEON',
+        sub: 'Just speak: mic button or “Hey Leon” wake phrase for instant hands-free voice commands.',
+        badge: 'Voice & Island',
+        welcome: '“Hey Leon” is ready! Tap the mic button below or try any command right now.'
+      }
+    },
+    {
+      accent: '#10b981', accent2: '#34d399', rgb: '16,185,129', rgb2: '52,211,153',
+      de: {
+        title: 'ROUTINEN',
+        sub: 'Live-Web-Suche für Wetter & News plus Erinnerungen und tägliche Auto-Routinen.',
+        badge: 'Routinen & Web',
+        welcome: 'Ich suche live im Netz für dich und merke mir Erinnerungen — teste z. B. das Wetter oder 18 Uhr!'
+      },
+      en: {
+        title: 'ROUTINES',
+        sub: 'Live web search for weather & news plus reminders and daily automated routines.',
+        badge: 'Routines & Web',
+        welcome: 'I can search the live web and set reminders — try asking for the weather or a 6 PM reminder!'
+      }
+    },
+    {
+      accent: '#f97316', accent2: '#f59e0b', rgb: '249,115,22', rgb2: '245,158,11',
+      de: {
+        title: 'ALLTAG',
+        sub: 'Schwebende Dynamic Island, Gaming-Tipps ohne Tab-Wechsel und ein schneller 3-Schritte-Erststart.',
+        badge: 'Gaming & Alltag',
+        welcome: 'Klick oben auf die Dynamic Island — sie schwebt über jedem Spiel und jeder App.'
+      },
+      en: {
+        title: 'EVERYDAY',
+        sub: 'Floating Dynamic Island, gaming help without alt-tabbing, and a quick 3-step first launch.',
+        badge: 'Gaming & Daily',
+        welcome: 'Click the Dynamic Island at the top — it floats smoothly above any game or app.'
+      }
+    }
+  ];
+
+  var I18N = {
+    de: {
+      navStage:'3D Stage', navFeatures:'Features', navPricing:'Preise', navDownload:'Download',
+      m0CardTitle:'PC-Steuerung', m0CardDesc:'Apps schließen, Fenster ordnen, klicken & Dateien sortieren.',
+      m1CardTitle:'Hey Leon', m1CardDesc:'Einfach sprechen statt tippen — direkt im Chat & per Insel.',
+      m2CardTitle:'Routinen & Web', m2CardDesc:'Live im Netz suchen, Erinnerungen & tägliche Auto-Aufgaben.',
+      m3CardTitle:'Gaming & Alltag', m3CardDesc:'Schwebende Dynamic Island, schnelle Tipps & 1-Klick-Start.',
+      cardTry:'Aktivieren →',
+      cmdDiscord:'Mach Discord zu', cmdDownloads:'Sortier Downloads', cmdWeather:'Wie wird das Wetter?', cmdRemind:'Erinnere mich um 18 Uhr',
+      heroKicker:'DEIN KI-BEGLEITER · v4.30.0', lidClose:'Laptop zuklappen', lidOpen:'Laptop aufklappen',
+      dlWin:'Für Windows herunterladen', dlMac:'Für Mac herunterladen', scrollHint:'SCROLLEN ZUM WECHSELN',
+      featEyebrow:'NEU IN v4.30.0', featTitle:'Ein Assistent, der wirklich anpackt.',
+      featSub:'Kein langweiliges Chat-Fenster — Lionmate sieht deinen Bildschirm, hört auf „Hey Leon“ und erledigt Aufgaben direkt auf deinem PC.',
+      f1T:'PC-Steuerung im Chat', f1D:'Apps öffnen & schließen, Fenster ordnen, klicken, tippen und Ordner sortieren — bei wichtigen Schritten fragt Leon kurz nach.',
+      f2T:'Sprache & „Hey Leon“', f2D:'Mikrofon-Button direkt im Chat plus optionaler „Hey Leon“-Zuruf, damit du beim Zocken oder Lernen die Hände frei hast.',
+      f3T:'Live-Web-Suche', f3D:'Wetter, News, Preise oder Fakten: Leon sucht in Echtzeit im Internet statt zu raten und liefert dir sofort die Antwort.',
+      f4T:'Erinnerungen & Routinen', f4D:'Sag „Erinnere mich um 18 Uhr“ oder lass jeden Abend automatisch deinen Downloads-Ordner aufräumen.',
+      priceEyebrow:'ABO & TESTPHASE', priceTitle:'Klar, fair, 7 Tage kostenlos testen.',
+      priceSub:'Starte ohne Risiko und erlebe die komplette PC-Steuerung, Dynamic Island und Sprachbefehle auf deinem Gerät.',
+      perMonth:'/ Monat', pBadge:'7 Tage kostenlos', pCta:'Jetzt kostenlos testen',
+      pBasic1:'Chat & schnelle Alltagshilfe', pBasic2:'Erinnerungen & Notizen', pBasic3:'Windows & Mac inklusive',
+      pPlus1:'Komplette PC-Steuerung & Dynamic Island', pPlus2:'„Hey Leon“ Sprachsteuerung & Live-Web-Suche', pPlus3:'Automatische Routinen & alle Updates',
+      pPro1:'Alles aus Plus mit maximalem Limit', pPro2:'Priorisierte Antworten & Power-Modelle', pPro3:'Früher Zugang zu neuen Features',
+      dlEyebrow:'DIREKT STARTEN', dlTitle:'Bereit für Lionmate v4.30.0?',
+      dlSub:'In unter einer Minute installiert — inklusive kurzem 3-Schritte-Erststart direkt in der App.',
+      winNoteTitle:'Kurzer Hinweis für Windows',
+      winNoteBody:'Datei öffnen und installieren. Falls Windows SmartScreen kurz fragt, einfach auf „Weitere Informationen“ → „Trotzdem ausführen“ klicken.',
+      macNoteTitle:'Kurzer Hinweis für Mac (Apple Silicon)',
+      macNoteBody:'.dmg öffnen und Lionmate in den Programme-Ordner ziehen. Beim ersten Start ggf. Rechtsklick → „Öffnen“ wählen.',
+      placeholder:'Frag Leon oder gib einen Befehl ein...',
+      diReady:'Leon bereit · Hey Leon',
+      diExpanded:'Dynamic Island aktiv · Bildschirm & Stimme bereit'
+    },
+    en: {
+      navStage:'3D Stage', navFeatures:'Features', navPricing:'Pricing', navDownload:'Download',
+      m0CardTitle:'PC Control', m0CardDesc:'Close apps, manage windows, click & sort files automatically.',
+      m1CardTitle:'Hey Leon', m1CardDesc:'Just speak instead of typing — in chat & via Dynamic Island.',
+      m2CardTitle:'Routines & Web', m2CardDesc:'Live web search, smart reminders & daily auto-tasks.',
+      m3CardTitle:'Gaming & Daily', m3CardDesc:'Floating Dynamic Island, fast tips & 1-click onboarding.',
+      cardTry:'Activate →',
+      cmdDiscord:'Close Discord', cmdDownloads:'Sort Downloads', cmdWeather:"What's the weather?", cmdRemind:'Remind me at 6 PM',
+      heroKicker:'YOUR AI COMPANION · v4.30.0', lidClose:'Close Laptop', lidOpen:'Open Laptop',
+      dlWin:'Download for Windows', dlMac:'Download for Mac', scrollHint:'SCROLL TO SWITCH',
+      featEyebrow:'NEW IN v4.30.0', featTitle:'An assistant that actually takes action.',
+      featSub:'Not just another chat box — Lionmate sees your screen, listens for “Hey Leon”, and gets things done right on your PC.',
+      f1T:'PC Control in Chat', f1D:'Open & close apps, arrange windows, click, type and organize folders — Leon asks briefly before important actions.',
+      f2T:'Voice & “Hey Leon”', f2D:'Built-in mic button plus optional “Hey Leon” wake phrase so your hands stay free while gaming or studying.',
+      f3T:'Live Web Search', f3D:'Weather, news, prices or facts: Leon searches the web live instead of guessing and gives you the answer right away.',
+      f4T:'Reminders & Routines', f4D:'Say “Remind me at 6 PM” or let Leon tidy up your Downloads folder automatically every evening.',
+      priceEyebrow:'PLANS & FREE TRIAL', priceTitle:'Simple, fair, 7-day free trial.',
+      priceSub:'Start risk-free and experience full PC control, Dynamic Island, and voice commands on your machine.',
+      perMonth:'/ month', pBadge:'7 days free', pCta:'Start free trial',
+      pBasic1:'Chat & everyday assistance', pBasic2:'Reminders & quick notes', pBasic3:'Windows & Mac included',
+      pPlus1:'Full PC control & Dynamic Island', pPlus2:'“Hey Leon” voice & live web search', pPlus3:'Automated routines & all updates',
+      pPro1:'Everything in Plus with max limits', pPro2:'Priority responses & power models', pPro3:'Early access to new features',
+      dlEyebrow:'GET STARTED', dlTitle:'Ready for Lionmate v4.30.0?',
+      dlSub:'Installed in under a minute — including a quick 3-step onboarding right inside the app.',
+      winNoteTitle:'Quick note for Windows',
+      winNoteBody:'Open the installer to set up. If Windows SmartScreen asks, simply click “More info” → “Run anyway”.',
+      macNoteTitle:'Quick note for Mac (Apple Silicon)',
+      macNoteBody:'Open the .dmg and drag Lionmate into Applications. On first launch, right-click → “Open” if prompted.',
+      placeholder:'Ask Leon or type a command...',
+      diReady:'Leon ready · Hey Leon',
+      diExpanded:'Dynamic Island active · Screen & Voice ready'
+    }
+  };
+
+  var lang = 'de';
+  var activeIdx = 0;
+  var lidOpen = false;
+  var listening = false;
+  var discordClosed = false;
+  var downloadsSorted = false;
+
+  var root = document.documentElement;
+  var laptopRig = document.getElementById('laptop-rig');
+  var heroTitle = document.getElementById('hero-title');
+  var heroSub = document.getElementById('hero-sub');
+  var modeBadge = document.getElementById('mode-badge');
+  var progressFill = document.getElementById('progress-fill');
+  var slideCounter = document.getElementById('slide-counter');
+  var dotBtns = Array.prototype.slice.call(document.querySelectorAll('.dot-btn'));
+  var arcCards = Array.prototype.slice.call(document.querySelectorAll('.arc-card'));
+  var lidToggle = document.getElementById('lid-toggle');
+  var chatLog = document.getElementById('chat-log');
+  var chatForm = document.getElementById('chat-form');
+  var chatInput = document.getElementById('chat-input');
+  var micBtn = document.getElementById('mic-btn');
+  var dynIsland = document.getElementById('dyn-island');
+  var diText = document.getElementById('di-text');
+  var osToast = document.getElementById('os-toast');
+  var toastTitle = document.getElementById('toast-title');
+  var toastBody = document.getElementById('toast-body');
+  var winDiscord = document.getElementById('win-discord');
+  var discordStatus = document.getElementById('discord-status');
+  var discordSub = document.getElementById('discord-sub');
+  var dlFiles = document.getElementById('dl-files');
+  var dlStatus = document.getElementById('dl-status');
+  var weatherCard = document.getElementById('weather-card');
+  var stageTrack = document.getElementById('top');
+  var sceneWrap = document.getElementById('scene-wrap');
+
+  function setClock() {
+    var now = new Date();
+    var hh = String(now.getHours()).padStart(2, '0');
+    var mm = String(now.getMinutes()).padStart(2, '0');
+    document.getElementById('os-clock').textContent = hh + ':' + mm;
+  }
+  setClock();
+  setInterval(setClock, 30000);
+
+  function positionArcCards() {
+    var n = arcCards.length;
+    arcCards.forEach(function(card, i) {
+      var rel = i - activeIdx;
+      if (rel > n / 2) rel -= n;
+      if (rel < -n / 2) rel += n;
+      var tx = 0, tz = -260, ry = 0, sc = 0.78, op = 0.0, bl = 6;
+      if (rel === 0) {
+        tx = 0; tz = -260; ry = 0; sc = 0.82; op = 0.0; bl = 4;
+      } else if (rel === 1) {
+        tx = 455; tz = -105; ry = -28; sc = 0.9; op = 0.86; bl = 0.4;
+      } else if (rel === -1) {
+        tx = -455; tz = -105; ry = 28; sc = 0.9; op = 0.86; bl = 0.4;
+      } else {
+        tx = rel > 0 ? 610 : -610; tz = -300; ry = rel > 0 ? -46 : 46; sc = 0.72; op = 0.34; bl = 2.5;
+      }
+      card.style.transform = 'translate3d(' + tx + 'px, -14px, ' + tz + 'px) rotateY(' + ry + 'deg) scale(' + sc + ')';
+      card.style.opacity = op;
+      card.style.filter = 'blur(' + bl + 'px)';
+      card.style.pointerEvents = op > 0.2 ? 'auto' : 'none';
+    });
+  }
+
+  function addMsg(role, htmlText) {
+    var div = document.createElement('div');
+    div.className = 'msg ' + role;
+    div.innerHTML = htmlText;
+    chatLog.appendChild(div);
+    while (chatLog.children.length > 6) chatLog.removeChild(chatLog.firstChild);
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
+
+  var toastTimer = null;
+  function showToast(title, body) {
+    toastTitle.textContent = title;
+    toastBody.textContent = body;
+    osToast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() { osToast.classList.remove('show'); }, 4000);
+  }
+
+  function applyMode(idx, resetWelcome) {
+    activeIdx = (idx + MODES.length) % MODES.length;
+    var m = MODES[activeIdx];
+    var t = m[lang];
+    root.style.setProperty('--accent', m.accent);
+    root.style.setProperty('--accent2', m.accent2);
+    root.style.setProperty('--glow-rgb', m.rgb);
+    root.style.setProperty('--glow2-rgb', m.rgb2);
+
+    heroTitle.textContent = t.title;
+    heroSub.textContent = t.sub;
+    modeBadge.textContent = t.badge;
+    progressFill.style.width = (((activeIdx + 1) / MODES.length) * 100) + '%';
+    slideCounter.textContent = '0' + (activeIdx + 1) + ' / 0' + MODES.length;
+    dotBtns.forEach(function(b, i) { b.classList.toggle('active', i === activeIdx); });
+    positionArcCards();
+
+    if (resetWelcome) {
+      chatLog.innerHTML = '';
+      addMsg('bot', t.welcome);
+    }
+  }
+
+  function applyLang(newLang) {
+    lang = newLang;
+    document.documentElement.lang = lang;
+    document.getElementById('lang-de').classList.toggle('active', lang === 'de');
+    document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+    var dict = I18N[lang];
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+      var k = el.getAttribute('data-i18n');
+      if (dict[k]) el.textContent = dict[k];
+    });
+    chatInput.placeholder = dict.placeholder;
+    lidToggle.textContent = lidOpen ? dict.lidClose : dict.lidOpen;
+    if (!dynIsland.classList.contains('listening')) {
+      diText.textContent = dynIsland.classList.contains('expanded') ? dict.diExpanded : dict.diReady;
+    }
+    applyMode(activeIdx, true);
+  }
+
+  function runCommand(cmd, customText) {
+    if (!lidOpen) setLid(true);
+    var de = lang === 'de';
+    if (cmd === 'discord') {
+      addMsg('user', customText || (de ? 'Mach Discord zu' : 'Close Discord'));
+      if (!discordClosed) {
+        discordClosed = true;
+        winDiscord.classList.add('closed');
+        discordStatus.textContent = de ? 'Geschlossen' : 'Closed';
+        discordSub.textContent = de ? 'Beendet von Leon ✓' : 'Closed by Leon ✓';
+        diText.textContent = de ? '✓ Discord geschlossen' : '✓ Discord closed';
+        addMsg('bot', de ? '<b>Erledigt!</b> Ich habe Discord sauber geschlossen.' : '<b>Done!</b> I closed Discord cleanly.');
+      } else {
+        discordClosed = false;
+        winDiscord.classList.remove('closed');
+        discordStatus.textContent = de ? 'Aktiv' : 'Active';
+        discordSub.textContent = '#gaming-voice · 3 online';
+        diText.textContent = de ? '✓ Discord wieder geöffnet' : '✓ Discord reopened';
+        addMsg('bot', de ? '<b>Wieder offen!</b> Discord läuft wieder.' : '<b>Reopened!</b> Discord is back up.');
+      }
+      return;
+    }
+    if (cmd === 'downloads') {
+      addMsg('user', customText || (de ? 'Sortier Downloads' : 'Sort Downloads'));
+      if (!downloadsSorted) {
+        downloadsSorted = true;
+        dlStatus.textContent = de ? 'Sortiert ✓' : 'Sorted ✓';
+        dlFiles.innerHTML =
+          '<div class="dl-item folder">📁 PDFs (1)</div>' +
+          '<div class="dl-item folder">📁 ' + (de ? 'Bilder' : 'Images') + ' (1)</div>' +
+          '<div class="dl-item folder">📁 Apps (1)</div>' +
+          '<div class="dl-item folder">📁 Audio (1)</div>';
+        diText.textContent = de ? '✓ Downloads sortiert' : '✓ Downloads sorted';
+        addMsg('bot', de ? '<b>Aufgeräumt!</b> 4 Dateien wurden in passende Ordner sortiert.' : '<b>All tidy!</b> 4 files sorted into matching folders.');
+      } else {
+        downloadsSorted = false;
+        dlStatus.textContent = de ? '4 Dateien' : '4 files';
+        dlFiles.innerHTML =
+          '<div class="dl-item">📄 mathe.pdf</div>' +
+          '<div class="dl-item">🖼️ foto_01.png</div>' +
+          '<div class="dl-item">📦 setup.exe</div>' +
+          '<div class="dl-item">🎵 mix.mp3</div>';
+        addMsg('bot', de ? 'Demo-Ordner zurückgesetzt — probier es gern nochmal!' : 'Demo folder reset — try sorting again!');
+      }
+      return;
+    }
+    if (cmd === 'weather') {
+      addMsg('user', customText || (de ? 'Wie wird das Wetter?' : "What's the weather?"));
+      diText.textContent = de ? '🌐 Suche live im Web…' : '🌐 Searching live web…';
+      addMsg('bot', de ? '🔍 Suche live nach aktuellem Wetter…' : '🔍 Searching live weather…');
+      setTimeout(function() {
+        weatherCard.classList.add('show');
+        document.getElementById('weather-sub').textContent = de
+          ? 'Leicht bewölkt · Morgen trocken, bis 8 °C'
+          : 'Partly cloudy · Dry tomorrow, up to 8 °C';
+        diText.textContent = '🌤️ Berlin · 6 °C';
+        addMsg('bot', de ? '<b>Berlin: 6 °C</b>, leicht bewölkt — morgen bleibt es trocken.' : '<b>Berlin: 6 °C</b>, partly cloudy — staying dry tomorrow.');
+      }, 450);
+      return;
+    }
+    if (cmd === 'remind') {
+      addMsg('user', customText || (de ? 'Erinnere mich um 18 Uhr' : 'Remind me at 6 PM'));
+      diText.textContent = de ? '⏰ Erinnerung 18:00 aktiv' : '⏰ 6:00 PM reminder set';
+      showToast(
+        de ? '⏰ Erinnerung gespeichert' : '⏰ Reminder saved',
+        de ? 'Heute um 18:00 Uhr meldet sich Leon direkt über die Insel.' : 'Today at 6:00 PM Leon will notify you via the Island.'
+      );
+      addMsg('bot', de ? '<b>Gespeichert!</b> Ich erinnere dich heute um <b>18:00 Uhr</b>.' : '<b>Saved!</b> I will remind you today at <b>6:00 PM</b>.');
+      return;
+    }
+    addMsg('user', customText);
+    var low = customText.toLowerCase();
+    if (low.indexOf('discord') !== -1) return runCommand('discord', customText);
+    if (low.indexOf('download') !== -1 || low.indexOf('sort') !== -1 || low.indexOf('ordner') !== -1) return runCommand('downloads', customText);
+    if (low.indexOf('wetter') !== -1 || low.indexOf('weather') !== -1) return runCommand('weather', customText);
+    if (low.indexOf('erinner') !== -1 || low.indexOf('remind') !== -1 || low.indexOf('18') !== -1) return runCommand('remind', customText);
+    diText.textContent = de ? '⚡ Leon antwortet…' : '⚡ Leon replying…';
+    addMsg('bot', de
+      ? '<b>Verstanden!</b> In der echten App führe ich das direkt auf deinem Windows- oder Mac-PC aus.'
+      : '<b>Got it!</b> In the full app I execute this right on your Windows or Mac computer.');
+  }
+
+  function setLid(open) {
+    lidOpen = open;
+    laptopRig.classList.toggle('is-open', lidOpen);
+    lidToggle.textContent = lidOpen ? I18N[lang].lidClose : I18N[lang].lidOpen;
+  }
+
+  setTimeout(function() { setLid(true); }, 360);
+
+  lidToggle.addEventListener('click', function() { setLid(!lidOpen); });
+  document.getElementById('prev-btn').addEventListener('click', function() { applyMode(activeIdx - 1, true); });
+  document.getElementById('next-btn').addEventListener('click', function() { applyMode(activeIdx + 1, true); });
+  dotBtns.forEach(function(b) { b.addEventListener('click', function() { applyMode(Number(b.dataset.idx), true); }); });
+  arcCards.forEach(function(c) { c.addEventListener('click', function() { applyMode(Number(c.dataset.idx), true); }); });
+
+  document.getElementById('lang-de').addEventListener('click', function() { applyLang('de'); });
+  document.getElementById('lang-en').addEventListener('click', function() { applyLang('en'); });
+
+  document.querySelectorAll('.cmd-chip').forEach(function(btn) {
+    btn.addEventListener('click', function() { runCommand(btn.dataset.cmd); });
+  });
+
+  chatForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    var val = chatInput.value.trim();
+    if (!val) return;
+    chatInput.value = '';
+    runCommand('custom', val);
+  });
+
+  dynIsland.addEventListener('click', function() {
+    dynIsland.classList.toggle('expanded');
+    var dict = I18N[lang];
+    diText.textContent = dynIsland.classList.contains('expanded') ? dict.diExpanded : dict.diReady;
+  });
+
+  micBtn.addEventListener('click', function() {
+    if (listening) return;
+    listening = true;
+    micBtn.classList.add('active');
+    dynIsland.classList.add('listening', 'expanded');
+    diText.textContent = lang === 'de' ? '🎙️ Ich höre zu… („Hey Leon“)' : '🎙️ Listening… (“Hey Leon”)';
+    setTimeout(function() {
+      listening = false;
+      micBtn.classList.remove('active');
+      dynIsland.classList.remove('listening');
+      var demoCmds = ['discord', 'downloads', 'weather', 'remind'];
+      runCommand(demoCmds[activeIdx % demoCmds.length]);
+    }, 1350);
+  });
+
+  var lastScrollIdx = 0;
+  function onScroll() {
+    if (window.innerWidth <= 680) return;
+    var rect = stageTrack.getBoundingClientRect();
+    var maxScroll = stageTrack.offsetHeight - window.innerHeight;
+    if (maxScroll <= 0) return;
+    var progress = Math.min(1, Math.max(0, -rect.top / maxScroll));
+    var idx = Math.min(MODES.length - 1, Math.floor(progress * MODES.length));
+    if (idx !== lastScrollIdx) {
+      lastScrollIdx = idx;
+      applyMode(idx, true);
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  var touchX = null;
+  sceneWrap.addEventListener('touchstart', function(e) { touchX = e.touches[0].clientX; }, { passive: true });
+  sceneWrap.addEventListener('touchend', function(e) {
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 45) applyMode(activeIdx + (dx < 0 ? 1 : -1), true);
+    touchX = null;
+  }, { passive: true });
+
+  sceneWrap.addEventListener('mousemove', function(e) {
+    if (window.innerWidth <= 680) return;
+    var r = sceneWrap.getBoundingClientRect();
+    var nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+    var ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    laptopRig.style.transform = 'rotateY(' + (nx * 6).toFixed(2) + 'deg) rotateX(' + (-ny * 4).toFixed(2) + 'deg)';
+  });
+  sceneWrap.addEventListener('mouseleave', function() {
+    laptopRig.style.transform = 'rotateY(0deg) rotateX(0deg)';
+  });
+
+  window.addEventListener('keydown', function(e) {
+    if (document.activeElement === chatInput) return;
+    if (e.key === 'ArrowRight') applyMode(activeIdx + 1, true);
+    if (e.key === 'ArrowLeft') applyMode(activeIdx - 1, true);
+  });
+
+  applyLang('de');
 })();
-<\/script></body></html>
+</script>
+</body>
+</html>
