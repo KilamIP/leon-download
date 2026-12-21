@@ -536,6 +536,9 @@ footer{
 }
 </style>
 <link rel="stylesheet" href="assets/polish.css">
+<link rel="stylesheet" href="assets/modes.css">
+<link rel="icon" type="image/png" href="assets/lionmate-logo.png">
+<link rel="apple-touch-icon" href="assets/lionmate-logo.png">
 </head>
 <body>
 <div class="noise" aria-hidden="true"></div>
@@ -543,12 +546,7 @@ footer{
 
 <header class="topbar">
   <a class="brand" href="#top">
-    <span class="brand-mark" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
-        <path d="M9 8v8h6"></path>
-      </svg>
-    </span>
+    <img class="brand-logo" src="assets/lionmate-logo.png" alt="Lionmate Logo" width="30" height="30">
     LION<span>MATE</span>
   </a>
   <nav class="nav-links">
@@ -656,7 +654,7 @@ footer{
                   <div class="leon-panel">
                     <div class="leon-panel-head">
                       <span>⚡ Leon Chat</span>
-                      <span class="leon-badge" id="mode-badge">PC-Steuerung</span>
+                      <img class="screen-logo" src="assets/lionmate-logo.png" alt=""><span class="leon-badge" id="mode-badge">PC-Steuerung</span>
                     </div>
                     <div class="chat-log" id="chat-log"></div>
                     <div class="cmd-chips" id="cmd-chips">
@@ -1299,9 +1297,11 @@ footer{
     if (e.key === 'ArrowLeft') applyMode(activeIdx - 1, true);
   });
 
+  window.LM={MODES:MODES,I18N:I18N,applyLang:applyLang,addMsg:addMsg,showToast:showToast,getLang:function(){return lang;}};
   applyLang('de');
 })();
 </script>
 <script src="assets/polish.js"></script>
+<script src="assets/modes.js"></script>
 </body>
 </html>
