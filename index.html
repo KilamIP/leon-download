@@ -540,7 +540,7 @@ footer{
 <link rel="stylesheet" href="assets/luxury.css">
 <link rel="icon" type="image/png" href="assets/lionmate-logo.png">
 <link rel="apple-touch-icon" href="assets/lionmate-logo.png">
-</head>
+<style>.lm-ico{display:inline-block;vertical-align:middle;flex:none}.ac-icon,.feat-ico,.pl-dock button,.mode-switch button,#mic-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}</style></head>
 <body>
 <div class="noise" aria-hidden="true"></div>
 <div class="vignette" aria-hidden="true"></div>
@@ -580,7 +580,7 @@ footer{
         <div class="arc-card" data-idx="0" style="--card-c:#a855f7">
           <div class="ac-top"><span>MODE 01</span><span class="ac-dot"></span></div>
           <div>
-            <div class="ac-icon">🖥️</div>
+            <div class="ac-icon"><svg class="lm-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
             <div class="ac-title" data-i18n="m0CardTitle">PC-Steuerung</div>
             <div class="ac-desc" data-i18n="m0CardDesc">Apps schließen, Fenster ordnen, klicken &amp; Dateien sortieren.</div>
           </div>
@@ -590,7 +590,7 @@ footer{
         <div class="arc-card" data-idx="1" style="--card-c:#06b6d4">
           <div class="ac-top"><span>MODE 02</span><span class="ac-dot"></span></div>
           <div>
-            <div class="ac-icon">🎙️</div>
+            <div class="ac-icon"><svg class="lm-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
             <div class="ac-title" data-i18n="m1CardTitle">Hey Leon</div>
             <div class="ac-desc" data-i18n="m1CardDesc">Einfach sprechen statt tippen — direkt im Chat &amp; per Insel.</div>
           </div>
@@ -600,7 +600,7 @@ footer{
         <div class="arc-card" data-idx="2" style="--card-c:#10b981">
           <div class="ac-top"><span>MODE 03</span><span class="ac-dot"></span></div>
           <div>
-            <div class="ac-icon">🌐</div>
+            <div class="ac-icon"><svg class="lm-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
             <div class="ac-title" data-i18n="m2CardTitle">Routinen &amp; Web</div>
             <div class="ac-desc" data-i18n="m2CardDesc">Live im Netz suchen, Erinnerungen &amp; tägliche Auto-Aufgaben.</div>
           </div>
@@ -610,7 +610,7 @@ footer{
         <div class="arc-card" data-idx="3" style="--card-c:#f97316">
           <div class="ac-top"><span>MODE 04</span><span class="ac-dot"></span></div>
           <div>
-            <div class="ac-icon">⚡</div>
+            <div class="ac-icon"><svg class="lm-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg></div>
             <div class="ac-title" data-i18n="m3CardTitle">Gaming &amp; Alltag</div>
             <div class="ac-desc" data-i18n="m3CardDesc">Schwebende Dynamic Island, schnelle Tipps &amp; 1-Klick-Start.</div>
           </div>
@@ -647,14 +647,14 @@ footer{
                 </div>
 
                 <div class="os-toast" id="os-toast">
-                  <strong id="toast-title">⏰ Erinnerung gesetzt</strong>
+                  <strong id="toast-title">Erinnerung gesetzt</strong>
                   <span id="toast-body">18:00 Uhr — Leon erinnert dich rechtzeitig.</span>
                 </div>
 
                 <div class="os-body">
                   <div class="leon-panel">
                     <div class="leon-panel-head">
-                      <span>⚡ Leon Chat</span>
+                      <span>Leon Chat</span>
                       <img class="screen-logo" src="assets/lionmate-logo.png" alt=""><span class="leon-badge" id="mode-badge">PC-Steuerung</span>
                     </div>
                     <div class="chat-log" id="chat-log"></div>
@@ -666,7 +666,7 @@ footer{
                     </div>
                     <form class="chat-input-row" id="chat-form">
                       <input type="text" id="chat-input" autocomplete="off" placeholder="Frag Leon oder gib einen Befehl ein...">
-                      <button type="button" class="mic-btn" id="mic-btn">🎙️ Hey Leon</button>
+                      <button type="button" class="mic-btn" id="mic-btn"><svg class="lm-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg> Hey Leon</button>
                       <button type="submit" class="send-btn">↵</button>
                     </form>
                   </div>
@@ -689,15 +689,15 @@ footer{
                         <span class="mini-win-status" id="dl-status">4 Dateien</span>
                       </div>
                       <div class="dl-files" id="dl-files">
-                        <div class="dl-item">📄 mathe.pdf</div>
-                        <div class="dl-item">🖼️ foto_01.png</div>
-                        <div class="dl-item">📦 setup.exe</div>
-                        <div class="dl-item">🎵 mix.mp3</div>
+                        <div class="dl-item">mathe.pdf</div>
+                        <div class="dl-item">foto_01.png</div>
+                        <div class="dl-item">setup.exe</div>
+                        <div class="dl-item">mix.mp3</div>
                       </div>
                     </div>
 
                     <div class="weather-card" id="weather-card">
-                      <div class="weather-top"><span>🌤️ Berlin · 6 °C</span><span>Live Web</span></div>
+                      <div class="weather-top"><span>Berlin · 6 °C</span><span>Live Web</span></div>
                       <div class="weather-sub" id="weather-sub">Leicht bewölkt · Morgen trocken, bis 8 °C</div>
                     </div>
                   </div>
@@ -765,22 +765,22 @@ footer{
 
   <div class="feat-grid">
     <article class="feat-card">
-      <div class="feat-ico">🖥️</div>
+      <div class="feat-ico"><svg class="lm-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
       <h3 data-i18n="f1T">PC-Steuerung im Chat</h3>
       <p data-i18n="f1D">Apps öffnen &amp; schließen, Fenster ordnen, klicken, tippen und Ordner sortieren — bei wichtigen Schritten fragt Leon kurz nach.</p>
     </article>
     <article class="feat-card">
-      <div class="feat-ico">🎙️</div>
+      <div class="feat-ico"><svg class="lm-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
       <h3 data-i18n="f2T">Sprache &amp; „Hey Leon“</h3>
       <p data-i18n="f2D">Mikrofon-Button direkt im Chat plus optionaler „Hey Leon“-Zuruf, damit du beim Zocken oder Lernen die Hände frei hast.</p>
     </article>
     <article class="feat-card">
-      <div class="feat-ico">🌐</div>
+      <div class="feat-ico"><svg class="lm-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
       <h3 data-i18n="f3T">Live-Web-Suche</h3>
       <p data-i18n="f3D">Wetter, News, Preise oder Fakten: Leon sucht in Echtzeit im Internet statt zu raten und liefert dir sofort die Antwort.</p>
     </article>
     <article class="feat-card">
-      <div class="feat-ico">⏰</div>
+      <div class="feat-ico"><svg class="lm-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M5 3 2 6M19 3l3 3"/></svg></div>
       <h3 data-i18n="f4T">Erinnerungen &amp; Routinen</h3>
       <p data-i18n="f4D">Sag „Erinnere mich um 18 Uhr“ oder lass jeden Abend automatisch deinen Downloads-Ordner aufräumen.</p>
     </article>
@@ -1153,43 +1153,43 @@ footer{
         downloadsSorted = true;
         dlStatus.textContent = de ? 'Sortiert ✓' : 'Sorted ✓';
         dlFiles.innerHTML =
-          '<div class="dl-item folder">📁 PDFs (1)</div>' +
-          '<div class="dl-item folder">📁 ' + (de ? 'Bilder' : 'Images') + ' (1)</div>' +
-          '<div class="dl-item folder">📁 Apps (1)</div>' +
-          '<div class="dl-item folder">📁 Audio (1)</div>';
+          '<div class="dl-item folder">PDFs (1)</div>' +
+          '<div class="dl-item folder">' + (de ? 'Bilder' : 'Images') + ' (1)</div>' +
+          '<div class="dl-item folder">Apps (1)</div>' +
+          '<div class="dl-item folder">Audio (1)</div>';
         diText.textContent = de ? '✓ Downloads sortiert' : '✓ Downloads sorted';
         addMsg('bot', de ? '<b>Aufgeräumt!</b> 4 Dateien wurden in passende Ordner sortiert.' : '<b>All tidy!</b> 4 files sorted into matching folders.');
       } else {
         downloadsSorted = false;
         dlStatus.textContent = de ? '4 Dateien' : '4 files';
         dlFiles.innerHTML =
-          '<div class="dl-item">📄 mathe.pdf</div>' +
-          '<div class="dl-item">🖼️ foto_01.png</div>' +
-          '<div class="dl-item">📦 setup.exe</div>' +
-          '<div class="dl-item">🎵 mix.mp3</div>';
+          '<div class="dl-item">mathe.pdf</div>' +
+          '<div class="dl-item">foto_01.png</div>' +
+          '<div class="dl-item">setup.exe</div>' +
+          '<div class="dl-item">mix.mp3</div>';
         addMsg('bot', de ? 'Demo-Ordner zurückgesetzt — probier es gern nochmal!' : 'Demo folder reset — try sorting again!');
       }
       return;
     }
     if (cmd === 'weather') {
       addMsg('user', customText || (de ? 'Wie wird das Wetter?' : "What's the weather?"));
-      diText.textContent = de ? '🌐 Suche live im Web…' : '🌐 Searching live web…';
-      addMsg('bot', de ? '🔍 Suche live nach aktuellem Wetter…' : '🔍 Searching live weather…');
+      diText.textContent = de ? 'Suche live im Web…' : 'Searching live web…';
+      addMsg('bot', de ? 'Suche live nach aktuellem Wetter…' : 'Searching live weather…');
       setTimeout(function() {
         weatherCard.classList.add('show');
         document.getElementById('weather-sub').textContent = de
           ? 'Leicht bewölkt · Morgen trocken, bis 8 °C'
           : 'Partly cloudy · Dry tomorrow, up to 8 °C';
-        diText.textContent = '🌤️ Berlin · 6 °C';
+        diText.textContent = 'Berlin · 6 °C';
         addMsg('bot', de ? '<b>Berlin: 6 °C</b>, leicht bewölkt — morgen bleibt es trocken.' : '<b>Berlin: 6 °C</b>, partly cloudy — staying dry tomorrow.');
       }, 450);
       return;
     }
     if (cmd === 'remind') {
       addMsg('user', customText || (de ? 'Erinnere mich um 18 Uhr' : 'Remind me at 6 PM'));
-      diText.textContent = de ? '⏰ Erinnerung 18:00 aktiv' : '⏰ 6:00 PM reminder set';
+      diText.textContent = de ? 'Erinnerung 18:00 aktiv' : '6:00 PM reminder set';
       showToast(
-        de ? '⏰ Erinnerung gespeichert' : '⏰ Reminder saved',
+        de ? 'Erinnerung gespeichert' : 'Reminder saved',
         de ? 'Heute um 18:00 Uhr meldet sich Leon direkt über die Insel.' : 'Today at 6:00 PM Leon will notify you via the Island.'
       );
       addMsg('bot', de ? '<b>Gespeichert!</b> Ich erinnere dich heute um <b>18:00 Uhr</b>.' : '<b>Saved!</b> I will remind you today at <b>6:00 PM</b>.');
@@ -1201,7 +1201,7 @@ footer{
     if (low.indexOf('download') !== -1 || low.indexOf('sort') !== -1 || low.indexOf('ordner') !== -1) return runCommand('downloads', customText);
     if (low.indexOf('wetter') !== -1 || low.indexOf('weather') !== -1) return runCommand('weather', customText);
     if (low.indexOf('erinner') !== -1 || low.indexOf('remind') !== -1 || low.indexOf('18') !== -1) return runCommand('remind', customText);
-    diText.textContent = de ? '⚡ Leon antwortet…' : '⚡ Leon replying…';
+    diText.textContent = de ? 'Leon antwortet…' : 'Leon replying…';
     addMsg('bot', de
       ? '<b>Verstanden!</b> In der echten App führe ich das direkt auf deinem Windows- oder Mac-PC aus.'
       : '<b>Got it!</b> In the full app I execute this right on your Windows or Mac computer.');
@@ -1247,7 +1247,7 @@ footer{
     listening = true;
     micBtn.classList.add('active');
     dynIsland.classList.add('listening', 'expanded');
-    diText.textContent = lang === 'de' ? '🎙️ Ich höre zu… („Hey Leon“)' : '🎙️ Listening… (“Hey Leon”)';
+    diText.textContent = lang === 'de' ? 'Ich höre zu… („Hey Leon“)' : 'Listening… (“Hey Leon”)';
     setTimeout(function() {
       listening = false;
       micBtn.classList.remove('active');
