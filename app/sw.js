@@ -1,5 +1,5 @@
 // Minimal offline shell service worker for Leon Mobile PWA
-const CACHE_NAME = "leon-mobile-v2";
+const CACHE_NAME = "leon-mobile-v3";
 const SHELL_ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {
