@@ -500,6 +500,18 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .note-card h4{font-size:14px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:8px}
 .note-card p{font-size:12.5px;line-height:1.55;color:var(--muted)}
 
+.install-guide{margin-top:34px;padding:24px 22px 22px;border-radius:20px;text-align:left;background:rgba(255,255,255,.025);border:1px solid rgba(var(--glow-rgb),.28)}
+.install-guide-title{display:flex;align-items:center;justify-content:center;gap:9px;font-size:17px;font-weight:800;text-align:center;letter-spacing:-.01em}
+.install-guide-title svg{color:var(--accent);flex:none}
+.install-guide-why{max-width:640px;margin:10px auto 0;text-align:center;font-size:13.5px;line-height:1.6;color:var(--muted)}
+.install-guide .install-notes{margin-top:20px}
+.note-card .note-lead{font-size:13px;line-height:1.5;color:var(--muted);margin-top:4px}
+.install-steps{list-style:none;counter-reset:lmstep;display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.install-steps li{counter-increment:lmstep;display:flex;align-items:flex-start;gap:11px;font-size:14px;line-height:1.5;color:#e6e8f2}
+.install-steps li::before{content:counter(lmstep);flex:none;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 14px rgba(var(--glow-rgb),.35);margin-top:1px}
+.install-steps strong{color:#fff;font-weight:700}
+.note-card .note-after{margin-top:12px;font-size:12.5px;color:var(--muted)}
+
 footer{
   position:relative;z-index:6;border-top:1px solid var(--border);
   padding:28px 24px;text-align:center;font-size:12.5px;color:var(--muted);
@@ -531,6 +543,8 @@ footer{
   .btn-glow,.btn-glass{width:100%;justify-content:center;padding:12px 18px}
   .feat-grid{grid-template-columns:1fr}
   .install-notes{grid-template-columns:1fr}
+  .install-guide{padding:20px 14px 16px}
+  .install-guide-title{font-size:15.5px}
   .dl-box{padding:28px 18px}
   .scroll-hint{display:none}
 }
@@ -867,14 +881,32 @@ footer{
       </a>
     </div>
 
-    <div class="install-notes">
-      <div class="note-card">
-        <h4><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 3.5l9-1.3v9.2H2V3.5zm10-1.4L22 .7v10.7H12V2.1zM2 12.6h9v9.2l-9-1.3v-7.9zm10 0h10v10.7l-10-1.4v-9.3z"/></svg> <span data-i18n="winNoteTitle">Kurzer Hinweis für Windows</span></h4>
-        <p data-i18n="winNoteBody">Datei öffnen und installieren. Falls Windows SmartScreen kurz fragt, einfach auf „Weitere Informationen“ → „Trotzdem ausführen“ klicken.</p>
-      </div>
-      <div class="note-card">
-        <h4><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.05.62-2.71 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.71-1.3z"/></svg> <span data-i18n="macNoteTitle">Kurzer Hinweis für Mac (Apple Silicon)</span></h4>
-        <p data-i18n="macNoteBody">.dmg öffnen und Lionmate in den Programme-Ordner ziehen. Beim ersten Start ggf. Rechtsklick → „Öffnen“ wählen.</p>
+    <div class="install-guide" id="install-hinweis">
+      <h3 class="install-guide-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        <span data-i18n="guideTitle">Hinweis bei der Installation (Windows &amp; Mac)</span>
+      </h3>
+      <p class="install-guide-why" data-i18n="guideWhy">Keine Sorge, das ist ganz normal: Leon ist eine neue, kostenlose Indie-App und hat noch kein teures Zertifikat. Deshalb zeigt dein Computer beim ersten Öffnen manchmal eine Warnung. Leon ist trotzdem sicher.</p>
+
+      <div class="install-notes">
+        <div class="note-card">
+          <h4><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 3.5l9-1.3v9.2H2V3.5zm10-1.4L22 .7v10.7H12V2.1zM2 12.6h9v9.2l-9-1.3v-7.9zm10 0h10v10.7l-10-1.4v-9.3z"/></svg> <span data-i18n="winNoteTitle">Windows: „Der PC wurde geschützt“</span></h4>
+          <p class="note-lead" data-i18n="winNoteLead">Wenn diese blaue Warnung kommt:</p>
+          <ol class="install-steps">
+            <li><span><span data-i18n="winStep1a">Auf</span> <strong data-i18n="winStep1b">„Weitere Informationen“</strong> <span data-i18n="winStep1c">klicken</span></span></li>
+            <li><span><span data-i18n="winStep2a">Auf</span> <strong data-i18n="winStep2b">„Trotzdem ausführen“</strong> <span data-i18n="winStep2c">klicken</span></span></li>
+          </ol>
+          <p class="note-after" data-i18n="winNoteAfter">Danach installiert sich Leon ganz normal.</p>
+        </div>
+        <div class="note-card">
+          <h4><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.05.62-2.71 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.71-1.3z"/></svg> <span data-i18n="macNoteTitle">Mac: „Nicht verifizierter Entwickler“</span></h4>
+          <p class="note-lead" data-i18n="macNoteLead">Wenn diese Warnung beim ersten Öffnen kommt: Fenster schließen, dann:</p>
+          <ol class="install-steps">
+            <li><span><strong data-i18n="macStep1a">Systemeinstellungen → Datenschutz &amp; Sicherheit</strong> <span data-i18n="macStep1b">öffnen</span></span></li>
+            <li><span><span data-i18n="macStep2a">Unten bei Leon auf</span> <strong data-i18n="macStep2b">„Dennoch öffnen“</strong> <span data-i18n="macStep2c">klicken</span></span></li>
+          </ol>
+          <p class="note-after" data-i18n="macNoteAfter">Danach startet Leon ganz normal.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -974,10 +1006,18 @@ footer{
       pPro1:'Alles aus Plus mit maximalem Limit', pPro2:'Priorisierte Antworten & Power-Modelle', pPro3:'Früher Zugang zu neuen Features',
       dlEyebrow:'DIREKT STARTEN', dlTitle:'Bereit für Lionmate v4.52.0?',
       dlSub:'In unter einer Minute installiert — inklusive kurzem 3-Schritte-Erststart direkt in der App.',
-      winNoteTitle:'Kurzer Hinweis für Windows',
-      winNoteBody:'Datei öffnen und installieren. Falls Windows SmartScreen kurz fragt, einfach auf „Weitere Informationen“ → „Trotzdem ausführen“ klicken.',
-      macNoteTitle:'Kurzer Hinweis für Mac (Apple Silicon)',
-      macNoteBody:'.dmg öffnen und Lionmate in den Programme-Ordner ziehen. Beim ersten Start ggf. Rechtsklick → „Öffnen“ wählen.',
+      guideTitle:'Hinweis bei der Installation (Windows & Mac)',
+      guideWhy:'Keine Sorge, das ist ganz normal: Leon ist eine neue, kostenlose Indie-App und hat noch kein teures Zertifikat. Deshalb zeigt dein Computer beim ersten Öffnen manchmal eine Warnung. Leon ist trotzdem sicher.',
+      winNoteTitle:'Windows: „Der PC wurde geschützt“',
+      winNoteLead:'Wenn diese blaue Warnung kommt:',
+      winStep1a:'Auf', winStep1b:'„Weitere Informationen“', winStep1c:'klicken',
+      winStep2a:'Auf', winStep2b:'„Trotzdem ausführen“', winStep2c:'klicken',
+      winNoteAfter:'Danach installiert sich Leon ganz normal.',
+      macNoteTitle:'Mac: „Nicht verifizierter Entwickler“',
+      macNoteLead:'Wenn diese Warnung beim ersten Öffnen kommt: Fenster schließen, dann:',
+      macStep1a:'Systemeinstellungen → Datenschutz & Sicherheit', macStep1b:'öffnen',
+      macStep2a:'Unten bei Leon auf', macStep2b:'„Dennoch öffnen“', macStep2c:'klicken',
+      macNoteAfter:'Danach startet Leon ganz normal.',
       placeholder:'Frag Leon oder gib einen Befehl ein...',
       diReady:'Leon bereit · Hey Leon',
       diExpanded:'Dynamic Island aktiv · Bildschirm & Stimme bereit'
@@ -1006,10 +1046,18 @@ footer{
       pPro1:'Everything in Plus with max limits', pPro2:'Priority responses & power models', pPro3:'Early access to new features',
       dlEyebrow:'GET STARTED', dlTitle:'Ready for Lionmate v4.52.0?',
       dlSub:'Installed in under a minute — including a quick 3-step onboarding right inside the app.',
-      winNoteTitle:'Quick note for Windows',
-      winNoteBody:'Open the installer to set up. If Windows SmartScreen asks, simply click “More info” → “Run anyway”.',
-      macNoteTitle:'Quick note for Mac (Apple Silicon)',
-      macNoteBody:'Open the .dmg and drag Lionmate into Applications. On first launch, right-click → “Open” if prompted.',
+      guideTitle:'Installation note (Windows & Mac)',
+      guideWhy:'Don’t worry, this is completely normal: Leon is a new, free indie app and doesn’t have an expensive certificate yet. That’s why your computer sometimes shows a warning the first time you open it. Leon is still safe.',
+      winNoteTitle:'Windows: “Windows protected your PC”',
+      winNoteLead:'If this blue warning appears:',
+      winStep1a:'Click', winStep1b:'“More info”', winStep1c:'',
+      winStep2a:'Click', winStep2b:'“Run anyway”', winStep2c:'',
+      winNoteAfter:'After that, Leon installs as usual.',
+      macNoteTitle:'Mac: “Unidentified developer”',
+      macNoteLead:'If this warning appears the first time you open Leon: close the window, then:',
+      macStep1a:'System Settings → Privacy & Security', macStep1b:'',
+      macStep2a:'Scroll down and next to Leon click', macStep2b:'“Open Anyway”', macStep2c:'',
+      macNoteAfter:'After that, Leon starts as usual.',
       placeholder:'Ask Leon or type a command...',
       diReady:'Leon ready · Hey Leon',
       diExpanded:'Dynamic Island active · Screen & Voice ready'
@@ -1132,7 +1180,7 @@ footer{
     var dict = I18N[lang];
     document.querySelectorAll('[data-i18n]').forEach(function(el) {
       var k = el.getAttribute('data-i18n');
-      if (dict[k]) el.textContent = dict[k];
+      if (dict[k] !== undefined) el.textContent = dict[k];
     });
     chatInput.placeholder = dict.placeholder;
     lidToggle.textContent = lidOpen ? dict.lidClose : dict.lidOpen;
